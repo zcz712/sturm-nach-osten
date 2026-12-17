@@ -64,7 +64,11 @@ def read_saved_game(path: Path) -> tuple[str, str]:
 
 
 def piece_name(serial: str) -> str:
-    """piece 序列化里取算子名：第一个图片字段（emb2 首层，去扩展名/尾空格）。"""
+    """piece 序列化里取算子名：优先 PieceSlot 路径名（标记类真名），
+    否则第一个图片字段（emb2 首层，去扩展名/尾空格）。"""
+    m = re.search(r'PieceSlot:([^;\\/]+)', serial)
+    if m and m.group(1).strip():
+        return m.group(1).strip()
     m = re.search(r'([^;\\/\t]+?)\.(?:png|gif|jpg)', serial)
     if m:
         return m.group(1).strip()
