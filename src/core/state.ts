@@ -43,6 +43,15 @@ export interface ControlState {
   factories: Record<string, boolean>;
 }
 
+/** 已宣言待结算的战斗（纯数据，随状态序列化） */
+export interface PendingCombat {
+  id: string;
+  attackerHex: string;
+  defenderHex: string;
+  /** 参与进攻的单位（同一攻方格可拆分攻击） */
+  unitIds: UnitId[];
+}
+
 export interface GameState {
   /** 回合 1..48 */
   turn: number;
@@ -59,6 +68,10 @@ export interface GameState {
   sp: Record<Side, number>;
   /** 双方累计胜利点 */
   vp: Record<Side, number>;
+  /** 已宣言待结算战斗（战斗阶段逐场 RESOLVE） */
+  pendingCombats: PendingCombat[];
+  /** 战斗阶段结算计数（战斗阶段宣言了多少场；义务检查在 rules） */
+  combatsResolved: number;
 }
 
 /**

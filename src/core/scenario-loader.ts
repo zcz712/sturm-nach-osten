@@ -100,6 +100,8 @@ export function loadScenario(
     control,
     sp: { axis: 0, soviet: 0 },
     vp,
+    pendingCombats: [],
+    combatsResolved: 0,
   };
   return state;
 }
