@@ -40,6 +40,21 @@ export interface ResolveCombatCommand {
   combatId: string;
 }
 
+/** 闪击/突破宣言（移动阶段，5:1(A)/6:1(B)；被闪击单位移动阶段暂失 ZOC〔4.5.1〕） */
+export interface DeclareBlitzCommand {
+  type: 'DECLARE_BLITZ';
+  attackerHex: string;
+  defenderHex: string;
+  unitIds: string[];
+}
+
+/** 重建（补员阶段；SP 花费=战力；散乱进场；城市/城镇/地图边缘） */
+export interface RebuildCommand {
+  type: 'REBUILD';
+  unitId: string;
+  hex: string;
+}
+
 /** 打散/解散（遣散=战力-1 回池；大规模-2） */
 export interface DisbandCommand {
   type: 'DISBAND';
@@ -67,6 +82,8 @@ export type Command =
   | MoveCommand
   | DeclareCombatCommand
   | ResolveCombatCommand
+  | DeclareBlitzCommand
+  | RebuildCommand
   | DisbandCommand
   | SetMarkersCommand
   | SetControlCommand;

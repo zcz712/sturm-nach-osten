@@ -3,6 +3,7 @@ import { loadRulesData } from '../src/core/rules-data.js';
 import { loadScenario, scenarioByName } from '../src/core/scenario-loader.js';
 import { applyCommand, rollWeather, type EngineContext } from '../src/core/engine.js';
 import { cloneState } from '../src/core/state.js';
+import * as R8 from '../src/core/rules.js';
 import type { Command, GameEvent } from '../src/core/commands.js';
 
 const data = loadRulesData();
@@ -24,20 +25,24 @@ function load() {
   return loadScenario(data, barb, { seed: 42 });
 }
 
-/** 找一对相邻敌对单位（轴心行动时进攻苏军） */
+/** 找一对相邻敌对单位（轴心行动时进攻苏军；守格限平地避免山地防御 +1 干扰比值） */
 function findAttackPair(state: ReturnType<typeof load>) {
-  const soviet = Object.values(state.units).filter((u) => u.side === 'soviet' && u.alive && !u.marker && !u.noZoc && u.combat !== null);
+  const soviet = Object.values(state.units).filter((u) => u.side === 'soviet' && u.alive && !u.marker && !u.noZoc && u.combat !== null
+    && u.hex && data.map.hexes[u.hex]!.terrain === 'clear');
   const axis = Object.values(state.units).filter((u) => u.side === 'axis' && u.alive && !u.marker && !u.noZoc && u.combat !== null);
   for (const a of axis) {
     for (const d of soviet) {
-      if (a.hex && d.hex && Math.abs(Number(a.hex.slice(0, 2)) - Number(d.hex.slice(0, 2))) <= 1
-        && Math.abs(Number(a.hex.slice(2)) - Number(d.hex.slice(2))) <= 1) {
-        // 用 areAdjacent 才准（axial 行错位）；这里粗筛后精确判
-        if (data.map.hexes[d.hex] && areAdj(a.hex, d.hex)) return { attacker: a, defender: d };
-      }
+      if (a.hex && d.hex && areAdj(a.hex, d.hex)) return { attacker: a, defender: d };
     }
   }
-  throw new Error('找不到相邻敌对单位');
+  throw new Error('找不到相邻敌对单位（平地守格）');
+}
+
+/** 给全部作战单位加免除标记（阶段机测试跳过攻击义务门） */
+function exemptAll(state: ReturnType<typeof load>) {
+  for (const u of Object.values(state.units)) {
+    if (!u.marker && !u.noZoc && u.cls !== 'leader') u.markers.push('attack-exempt');
+  }
 }
 
 import { areAdjacent as areAdj } from '../src/core/hex.js';
@@ -51,6 +56,7 @@ function runCommands(state: ReturnType<typeof load>, cmds: Command[]): GameEvent
 describe('命令引擎（m1-cmd）', () => {
   it('四阶段推进：supply→movement→recovery→combat，战斗后换边轴→苏', () => {
     const s = load();
+    exemptAll(s);
     expect(s.phase).toBe('supply');
     runCommands(s, [{ type: 'END_PHASE' }]);
     expect(s.phase).toBe('movement');
@@ -67,6 +73,7 @@ describe('命令引擎（m1-cmd）', () => {
 
   it('苏军战斗阶段结束 → 回合 +1、轴心行动、天气按状态机结算', () => {
     const s = load();
+    exemptAll(s);
     for (let i = 0; i < 8; i++) applyCommand(s, { type: 'END_PHASE' }, ctx);
     expect(s.turn).toBe(2);
     expect(s.activeSide).toBe('axis');
@@ -129,7 +136,7 @@ describe('命令引擎（m1-cmd）', () => {
     );
     for (const u of stack) u.combat = 0;
     const defs = s.units[defender.id]!;
-    defs.combat = attacker.combat! * 3;
+    defs.combat = attacker.combat! * 3; // 平地守格无山地 +1（defenseStrength=combat）
     s.phase = 'combat';
     runCommands(s, [
       { type: 'DECLARE_COMBAT', attackerHex: attacker.hex!, defenderHex: originHex, unitIds: [attacker.id] },
@@ -156,18 +163,19 @@ describe('命令引擎（m1-cmd）', () => {
 
   it('MOVE 路径应用：逐格相邻校验、末格=新位置', () => {
     const s = load();
-    const u = Object.values(s.units).find((x) => x.side === 'axis' && !x.marker && !x.noZoc && x.hex && data.map.hexes[x.hex]!.terrain === 'clear')!;
-    // 找一个相邻可走格
+    // 后方单位：起始不在敌 ZOC，目标格也远离敌 ZOC（避开跨敌 ZOC 拒绝——那是 R-08 正确行为）
+    const u = Object.values(s.units).find((x) => x.side === 'axis' && !x.marker && !x.noZoc && x.hex
+      && data.map.hexes[x.hex]!.terrain === 'clear'
+      && !R8.inEnemyZoc(s, data, x.hex!, 'axis'))!;
     const from = u.hex!;
-    const col = Number(from.slice(0, 2));
-    const row = Number(from.slice(2));
     let target: string | null = null;
     for (const key of Object.keys(data.map.hexes)) {
-      if (areAdj(from, key) && data.map.hexes[key]!.terrain === 'clear') { target = key; break; }
+      if (areAdj(from, key) && data.map.hexes[key]!.terrain === 'clear'
+        && !R8.inEnemyZoc(s, data, key, 'axis')
+        && !Object.values(s.units).some((v) => v.alive && v.hex === key && v.id !== u.id)) { target = key; break; }
     }
     expect(target).not.toBeNull();
     s.phase = 'movement';
-    void col; void row;
     const evs = runCommands(s, [{ type: 'MOVE', unitId: u.id, path: [from, target!] }]);
     expect(evs.some((e) => e.type === 'unit-moved')).toBe(true);
     expect(u.hex).toBe(target!);

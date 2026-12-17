@@ -41,6 +41,8 @@ export interface ControlState {
   cities: Record<string, Side>;
   /** 工厂存活（false=被拆） */
   factories: Record<string, boolean>;
+  /** 苏方大城市清单（metro 级且开局苏控，轴心占领计 SP 用，provisional 口径） */
+  sovietMetros?: string[];
 }
 
 /** 已宣言待结算的战斗（纯数据，随状态序列化） */
@@ -68,6 +70,8 @@ export interface GameState {
   sp: Record<Side, number>;
   /** 双方累计胜利点 */
   vp: Record<Side, number>;
+  /** 全局标志（匈牙利/罗马尼亚激活等），随状态序列化 */
+  flags: { hungaryActive?: boolean; romaniaActive?: boolean };
   /** 已宣言待结算战斗（战斗阶段逐场 RESOLVE） */
   pendingCombats: PendingCombat[];
   /** 战斗阶段结算计数（战斗阶段宣言了多少场；义务检查在 rules） */

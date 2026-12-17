@@ -60,6 +60,9 @@ export function loadScenario(
     // 双方都无且不在战线集合：保持缺失（引擎查不到视为苏控，M1-rules 定语义）
   }
 
+  // 苏方大城市清单（metro 级且开局苏控）：轴心 SP +0.5/每2城 计数用
+  control.sovietMetros = cityHexes.filter((hex) => data.map.hexes[hex]?.city?.tier === 'metro' && control.cities[hex] === 'soviet');
+
   // 单位实例
   const units: Record<UnitId, UnitInstance> = {};
   let seq = 0;
@@ -100,6 +103,7 @@ export function loadScenario(
     control,
     sp: { axis: 0, soviet: 0 },
     vp,
+    flags: {},
     pendingCombats: [],
     combatsResolved: 0,
   };
