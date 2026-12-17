@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { areAdjacent, EDGE_SIDES, parseHex, type EdgeSide } from './hex.js';
 
 export type SourceTier =
   | 'official-vmod'
@@ -189,6 +190,53 @@ export interface StackingDocument {
   deploymentExemptFromExistingStack: boolean;
 }
 
+/* --------------------------------- 地图 ----------------------------------- */
+
+export type HexTerrain = 'clear' | 'water' | 'swamp' | 'mountain';
+/** 城市分档：vp=胜利点城（堆叠7） metro=大城市（5） city=小城市（4） town=城镇（3） */
+export type CityTier = 'vp' | 'metro' | 'city' | 'town';
+
+export interface MapCity {
+  name: string;
+  tier: CityTier;
+  /** 胜利点分值（仅 tier=vp） */
+  vp?: 1 | 2;
+  factory?: boolean;
+  /** vmod「顿涅茨克」marker 位于罗斯托夫格：工厂旗待规则书核验 */
+  factoryProvisional?: boolean;
+  port?: boolean;
+  oil?: boolean;
+}
+
+export interface MapHex {
+  terrain: HexTerrain;
+  city?: MapCity;
+  source: string;
+}
+
+/** 河流格边 [hexA, hexB, side]：side 是从 hexA 看 hexB 的方向；两端各自存储视为同一条 */
+export type RiverEdge = [string, string, EdgeSide];
+
+/** 湖岸/海岸边 [hexA, hexB]（恰一端为 water 格），化雪/两栖规则用 */
+export type ShoreEdge = [string, string];
+
+export interface MapDocument {
+  id: 'map';
+  meta: Meta & {
+    grid: { x0: number; y0: number; dx: number; dy: number; oddColShiftRows: number; note: string };
+    terrainSource: string;
+    citySource: string;
+    riverSource: string;
+    notes: string[];
+  };
+  hexes: Record<string, MapHex>;
+  riverEdges: RiverEdge[];
+  lakeEdges: ShoreEdge[];
+  frozenEdges: ShoreEdge[];
+  stalinLine: ShoreEdge[];
+  supplySources: { axis: string[]; soviet: string[] };
+}
+
 /* ------------------------------- 增援标记 --------------------------------- */
 
 export type ReinforcementSide = 'axis' | 'soviet' | 'minor';
@@ -247,6 +295,7 @@ export interface RulesData {
   reinforcements: ReinforcementsDocument;
   terrain: TerrainDocument;
   stacking: StackingDocument;
+  map: MapDocument;
   unitsCatalog: UnitCatalogDocument;
   scenarios: ScenarioDocument[];
 }
@@ -415,6 +464,83 @@ export function validateReinforcements(
   return errs;
 }
 
+export function validateMap(doc: MapDocument, victory: VictoryCitiesDocument): string[] {
+  const errs: string[] = [];
+  // 有效区 = col 01-40 × row 01-31（row 32-33 出图、面板区不含格）
+  const expected = 40 * 31;
+  if (Object.keys(doc.hexes).length !== expected) {
+    errs.push(`map: 格数 ${Object.keys(doc.hexes).length} ≠ ${expected}`);
+  }
+  for (const [hex, h] of Object.entries(doc.hexes)) {
+    if (!parseHex(hex)) errs.push(`map: 格号 ${hex} 非法`);
+    if (!['clear', 'water', 'swamp', 'mountain'].includes(h.terrain)) {
+      errs.push(`map: ${hex} 未知地形 ${h.terrain}`);
+    }
+    if (h.city) {
+      const c = h.city;
+      if (!['vp', 'metro', 'city', 'town'].includes(c.tier)) errs.push(`map: ${hex} 未知城市分档 ${c.tier}`);
+      if (c.tier === 'vp' && !c.vp) errs.push(`map: ${hex} vp 城缺分值`);
+      if (c.tier !== 'vp' && c.vp) errs.push(`map: ${hex} 非 vp 城带分值`);
+    }
+  }
+  // 与官方辅助卡交叉：14 座 VP 城的格号/分值/归属必须一致
+  for (const vc of victory.cities) {
+    const mh = doc.hexes[vc.hex]?.city;
+    if (!mh) {
+      errs.push(`map: VP 城 ${vc.name}(${vc.hex}) 在地图上缺失`);
+      continue;
+    }
+    if (mh.tier !== 'vp') errs.push(`map: ${vc.hex} ${vc.name} 应为 vp 分档，实为 ${mh.tier}`);
+    if (mh.vp !== vc.points) errs.push(`map: ${vc.hex} ${vc.name} 分值 ${mh.vp} ≠ ${vc.points}`);
+  }
+  const vpCount = Object.values(doc.hexes).filter((h) => h.city?.tier === 'vp').length;
+  if (vpCount !== victory.cities.length) {
+    errs.push(`map: vp 城数 ${vpCount} ≠ 辅助卡 ${victory.cities.length}`);
+  }
+  const factories = Object.entries(doc.hexes).filter(([, h]) => h.city?.factory);
+  if (factories.length !== 9) errs.push(`map: 工厂城数 ${factories.length} ≠ 9`);
+  // 河边：格式/相邻/去重
+  const seen = new Set<string>();
+  for (const [a, b, side] of doc.riverEdges) {
+    if (!parseHex(a) || !parseHex(b)) {
+      errs.push(`map: 河边 ${a}-${b} 格号非法`);
+      continue;
+    }
+    if (!EDGE_SIDES.includes(side)) errs.push(`map: 河边 ${a}-${b} 非法边向 ${side}`);
+    if (areAdjacent(a, b) !== side) errs.push(`map: 河边 ${a}-${b}(${side}) 与邻接映射不符`);
+    const key = [a, b].sort().join('-');
+    if (seen.has(key)) errs.push(`map: 河边 ${key} 重复`);
+    seen.add(key);
+    const ta = doc.hexes[a]?.terrain;
+    const tb = doc.hexes[b]?.terrain;
+    if (ta === 'water' || tb === 'water') errs.push(`map: 河边 ${a}-${b} 端点为水面格`);
+  }
+  // 湖岸：恰一端 water
+  const seenShore = new Set<string>();
+  for (const [a, b] of [...doc.lakeEdges, ...doc.frozenEdges, ...doc.stalinLine]) {
+    if (!parseHex(a) || !parseHex(b)) {
+      errs.push(`map: 岸边 ${a}-${b} 格号非法`);
+      continue;
+    }
+    if (!areAdjacent(a, b)) errs.push(`map: 岸边 ${a}-${b} 不相邻`);
+    const key = [a, b].sort().join('-');
+    if (seenShore.has(key)) errs.push(`map: 岸边 ${key} 重复`);
+    seenShore.add(key);
+  }
+  for (const [a, b] of doc.lakeEdges) {
+    const ta = doc.hexes[a]?.terrain;
+    const tb = doc.hexes[b]?.terrain;
+    if ((ta === 'water') === (tb === 'water')) errs.push(`map: 湖岸 ${a}-${b} 两端水体属性相同`);
+  }
+  for (const s of doc.supplySources.axis) {
+    if (!doc.hexes[s]) errs.push(`map: 轴心补给源 ${s} 不在地图`);
+  }
+  for (const s of doc.supplySources.soviet) {
+    if (!doc.hexes[s]) errs.push(`map: 苏联补给源 ${s} 不在地图`);
+  }
+  return errs;
+}
+
 export function validateScenario(doc: ScenarioDocument): string[] {
   const errs: string[] = [];
   if (doc.unitCount !== doc.units.length) errs.push(`scenario ${doc.id}: unitCount 与 units 数不一致`);
@@ -450,6 +576,7 @@ export function loadRulesData(): RulesData {
   const reinforcements = loadJson<ReinforcementsDocument>('reinforcements.json');
   const terrain = loadJson<TerrainDocument>('terrain.json');
   const stacking = loadJson<StackingDocument>('stacking.json');
+  const map = loadJson<MapDocument>('map.json');
   const unitsCatalog = loadJson<UnitCatalogDocument>('units_catalog.json');
 
   const scenarios: ScenarioDocument[] = readdirSync(SCENARIOS_DIR)
@@ -466,6 +593,7 @@ export function loadRulesData(): RulesData {
     ...validateReinforcements(reinforcements, spTable.monthly),
     ...validateTerrain(terrain),
     ...validateStacking(stacking),
+    ...validateMap(map, victoryCities),
     ...scenarios.flatMap(validateScenario),
   ];
   if (errs.length) {
@@ -482,6 +610,7 @@ export function loadRulesData(): RulesData {
     reinforcements,
     terrain,
     stacking,
+    map,
     unitsCatalog,
     scenarios,
   };

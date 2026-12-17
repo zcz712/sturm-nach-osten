@@ -1,0 +1,7667 @@
+{
+ "id": "map",
+ "meta": {
+  "source": "official-vmod + provisional",
+  "sourceRef": "vmod_extract/images/地图.jpg 采样 + 2026-12-17 四象限人工转录；VP=玩家辅助卡2、工厂=vsav marker+剧本初设",
+  "grid": {
+   "x0": -9.0,
+   "y0": 23.0,
+   "dx": 146.7,
+   "dy": 168.5,
+   "oddColShiftRows": 0.5,
+   "note": "fit_grid.py 98 摆位拟合 mean19.7px；官方 HexGrid y0=43 与拟合不符，以拟合为准"
+  },
+  "terrainSource": "provisional-photointerp",
+  "citySource": "provisional-manual (VP/factory=official)",
+  "riverSource": "provisional-manual",
+  "notes": [
+   "印刷地图局部变形（柏林/加里宁/勒热夫一带约半格）：数据层以印刷格号与官方剧本格号为准，网格公式仅用于采样与渲染。",
+   "「顿涅茨克」工厂 marker 位于 2911（罗斯托夫格）为 vmod 模块现状，与辅助卡罗斯托夫=VP 城冲突，工厂总数 9 以模块口径暂记，待规则书核验。",
+   "封冻线/斯大林线/地图边缘补给源均为 provisional 空集或近似，待规则书与地图精读补齐。",
+   "河流为自由曲线穿越格边的人工转录主链（±1 格边），部分跨格跳步由六角 BFS 桥接，桥接段可能有偏差；小河未收录（已知缺口：易北河、奥得河上游、维斯瓦河源头段、莫斯科河、卡马河等）。",
+   "城市格若采样为水面则强制 clear（但泽/塔甘罗格等海湾城市的水色来自海湾溢色）。"
+  ]
+ },
+ "hexes": {
+  "0101": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0102": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0103": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0104": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0105": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0106": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0107": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0108": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0109": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0110": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0111": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0112": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0113": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0114": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0115": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0116": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0117": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0118": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0119": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0120": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0121": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0122": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0123": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0124": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0125": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0126": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0127": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0128": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0129": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0130": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0131": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0201": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0202": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0203": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0204": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0205": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0206": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0207": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0208": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0209": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0210": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0211": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0212": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0213": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0214": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0215": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0216": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0217": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0218": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0219": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0220": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0221": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0222": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0223": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0224": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0225": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "斯德丁",
+    "tier": "metro",
+    "port": true
+   }
+  },
+  "0226": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0227": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0228": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "马格德堡",
+    "tier": "metro"
+   }
+  },
+  "0229": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0230": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0231": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0301": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0302": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0303": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0304": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0305": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0306": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0307": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0308": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "列宁格勒",
+    "tier": "vp",
+    "vp": 1,
+    "factory": true,
+    "port": true
+   }
+  },
+  "0309": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0310": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0311": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "纳尔瓦",
+    "tier": "town"
+   }
+  },
+  "0312": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "塔林",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "0313": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0314": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0315": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0316": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0317": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0318": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0319": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0320": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0321": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0322": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0323": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0324": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0325": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0326": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0327": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "柏林",
+    "tier": "vp",
+    "vp": 2
+   }
+  },
+  "0328": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0329": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0330": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0331": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0401": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0402": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0403": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0404": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0405": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0406": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0407": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0408": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0409": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0410": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0411": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0412": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0413": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "派尔努",
+    "tier": "town"
+   }
+  },
+  "0414": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0415": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0416": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0417": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0418": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0419": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0420": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0421": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0422": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "格丁尼亚",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "0423": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0424": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0425": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0426": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0427": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0428": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0429": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "莱比锡",
+    "tier": "metro"
+   }
+  },
+  "0430": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0431": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0501": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0502": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0503": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0504": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0505": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0506": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0507": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "季赫温",
+    "tier": "town"
+   }
+  },
+  "0508": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0509": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0510": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "卢加",
+    "tier": "town"
+   }
+  },
+  "0511": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "普斯科夫",
+    "tier": "town"
+   }
+  },
+  "0512": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0513": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "塔尔图",
+    "tier": "city"
+   }
+  },
+  "0514": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0515": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0516": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0517": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "希奥利艾",
+    "tier": "town"
+   }
+  },
+  "0518": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0519": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0520": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "柯尼斯堡",
+    "tier": "metro",
+    "port": true
+   }
+  },
+  "0521": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0522": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "但泽",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "0523": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0524": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0525": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "波兹南",
+    "tier": "city"
+   }
+  },
+  "0526": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0527": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0528": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "德累斯顿",
+    "tier": "metro"
+   }
+  },
+  "0529": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0530": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0531": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0601": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0602": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0603": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0604": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0605": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0606": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0607": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0608": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0609": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0610": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0611": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0612": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0613": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0614": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0615": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0616": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0617": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0618": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0619": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0620": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0621": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0622": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0623": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0624": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0625": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0626": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0627": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0628": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0629": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0630": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0631": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0701": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0702": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0703": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0704": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0705": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0706": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0707": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0708": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "沃尔霍夫",
+    "tier": "town"
+   }
+  },
+  "0709": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0710": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0711": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0712": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0713": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0714": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0715": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0716": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0717": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "考纳斯",
+    "tier": "city"
+   }
+  },
+  "0718": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "蒂尔西特",
+    "tier": "town"
+   }
+  },
+  "0719": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0720": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0721": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "阿伦施泰因",
+    "tier": "city"
+   }
+  },
+  "0722": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0723": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0724": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0725": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0726": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0727": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0728": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0729": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "布拉格",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "0730": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0731": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0801": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0802": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0803": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0804": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0805": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0806": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0807": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0808": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0809": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0810": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0811": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0812": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0813": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0814": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0815": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0816": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0817": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0818": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0819": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0820": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0821": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0822": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0823": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0824": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0825": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0826": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0827": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0828": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0829": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0830": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0831": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0901": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0902": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0903": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0904": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "0905": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0906": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0907": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0908": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0909": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0910": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "0911": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "大卢基",
+    "tier": "town"
+   }
+  },
+  "0912": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0913": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0914": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "波洛茨克",
+    "tier": "town"
+   }
+  },
+  "0915": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0916": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "维尔纽斯",
+    "tier": "city"
+   }
+  },
+  "0917": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0918": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0919": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0920": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "比亚韦斯托克",
+    "tier": "town"
+   }
+  },
+  "0921": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0922": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "华沙",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "0923": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0924": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "罗兹",
+    "tier": "city"
+   }
+  },
+  "0925": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0926": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "0927": {
+   "terrain": "mountain",
+   "source": "city-merged",
+   "city": {
+    "name": "俄斯特拉发",
+    "tier": "city"
+   }
+  },
+  "0928": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0929": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0930": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "0931": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1001": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1002": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1003": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "1004": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "雷宾斯克",
+    "tier": "city"
+   }
+  },
+  "1005": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1006": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1007": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1008": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1009": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1010": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1011": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1012": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1013": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1014": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1015": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1016": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1017": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1018": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1019": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1020": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1021": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1022": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1023": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "拉多姆",
+    "tier": "town"
+   }
+  },
+  "1024": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1025": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1026": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1027": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1028": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1029": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "布尔诺",
+    "tier": "city"
+   }
+  },
+  "1030": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1031": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "1101": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1102": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1103": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1104": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1105": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1106": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1107": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "加里宁",
+    "tier": "city"
+   }
+  },
+  "1108": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "勒热夫",
+    "tier": "city"
+   }
+  },
+  "1109": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1110": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1111": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1112": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1113": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "奥尔沙",
+    "tier": "town"
+   }
+  },
+  "1114": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1115": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1116": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1117": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1118": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1119": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1120": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "布列斯特-立陶夫斯克",
+    "tier": "town"
+   }
+  },
+  "1121": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1122": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "卢布林",
+    "tier": "city"
+   }
+  },
+  "1123": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1124": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1125": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "克拉科夫",
+    "tier": "metro"
+   }
+  },
+  "1126": {
+   "terrain": "mountain",
+   "source": "city-merged",
+   "city": {
+    "name": "卡托维采",
+    "tier": "metro"
+   }
+  },
+  "1127": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1128": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1129": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1130": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "维也纳",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "1131": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1201": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1202": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1203": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "雅罗斯拉夫尔",
+    "tier": "metro"
+   }
+  },
+  "1204": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1205": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1206": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1207": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1208": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1209": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1210": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1211": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "斯摩棱斯克",
+    "tier": "metro"
+   }
+  },
+  "1212": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1213": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "维捷布斯克",
+    "tier": "city"
+   }
+  },
+  "1214": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "莫吉廖夫",
+    "tier": "city"
+   }
+  },
+  "1215": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1216": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1217": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1218": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "巴拉诺维奇",
+    "tier": "town"
+   }
+  },
+  "1219": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1220": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1221": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1222": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1223": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1224": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1225": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1226": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1227": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1228": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1229": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1230": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1231": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "1301": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1302": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1303": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "伊万诺沃",
+    "tier": "town"
+   }
+  },
+  "1304": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1305": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1306": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "莫斯科",
+    "tier": "vp",
+    "vp": 2,
+    "factory": true
+   }
+  },
+  "1307": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1308": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1309": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1310": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1311": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "叶利尼亚",
+    "tier": "town"
+   }
+  },
+  "1312": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1313": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1314": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1315": {
+   "terrain": "mountain",
+   "source": "city-merged",
+   "city": {
+    "name": "博布鲁伊斯克",
+    "tier": "city"
+   }
+  },
+  "1316": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1317": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1318": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1319": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1320": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "平斯克",
+    "tier": "town"
+   }
+  },
+  "1321": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1322": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1323": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1324": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1325": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1326": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1327": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1328": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1329": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1330": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1331": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1401": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1402": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1403": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1404": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1405": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1406": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1407": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1408": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1409": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1410": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1411": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1412": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1413": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1414": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1415": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1416": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1417": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1418": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1419": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1420": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "科韦利",
+    "tier": "town"
+   }
+  },
+  "1421": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1422": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1423": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1424": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1425": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1426": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1427": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1428": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "布达佩斯",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "1429": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1430": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1431": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "1501": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "高尔基",
+    "tier": "metro",
+    "factory": true
+   }
+  },
+  "1502": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1503": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1504": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1505": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1506": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "科洛姆纳",
+    "tier": "town"
+   }
+  },
+  "1507": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1508": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1509": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1510": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "布良斯克",
+    "tier": "city"
+   }
+  },
+  "1511": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1512": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1513": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1514": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "戈梅利",
+    "tier": "city"
+   }
+  },
+  "1515": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1516": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1517": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1518": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1519": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1520": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "罗夫诺",
+    "tier": "town"
+   }
+  },
+  "1521": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1522": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1523": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1524": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1525": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1526": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1527": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1528": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1529": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1530": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1531": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1601": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1602": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1603": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1604": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1605": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "梁赞",
+    "tier": "city"
+   }
+  },
+  "1606": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1607": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1608": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "卡卢加",
+    "tier": "city"
+   }
+  },
+  "1609": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "奥廖尔",
+    "tier": "city"
+   }
+  },
+  "1610": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1611": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1612": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1613": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1614": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1615": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1616": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1617": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "科罗斯坚",
+    "tier": "town"
+   }
+  },
+  "1618": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1619": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1620": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1621": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1622": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1623": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1624": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1625": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1626": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1627": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1628": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1629": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1630": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1631": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "1701": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1702": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1703": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1704": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1705": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1706": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1707": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "斯大林诺戈尔斯克",
+    "tier": "town"
+   }
+  },
+  "1708": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "图拉",
+    "tier": "metro",
+    "factory": true
+   }
+  },
+  "1709": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1710": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1711": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1712": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1713": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1714": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1715": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1716": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1717": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1718": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "日托米尔",
+    "tier": "town"
+   }
+  },
+  "1719": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "别尔季切夫",
+    "tier": "town"
+   }
+  },
+  "1720": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1721": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1722": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1723": {
+   "terrain": "mountain",
+   "source": "city-merged",
+   "city": {
+    "name": "切尔诺夫策",
+    "tier": "city"
+   }
+  },
+  "1724": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1725": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1726": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1727": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1728": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1729": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1730": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "贝尔格莱德",
+    "tier": "metro"
+   }
+  },
+  "1731": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1801": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1802": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1803": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1804": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1805": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1806": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1807": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1808": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1809": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1810": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "库尔斯克",
+    "tier": "city"
+   }
+  },
+  "1811": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1812": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1813": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "科诺托普",
+    "tier": "town"
+   }
+  },
+  "1814": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1815": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1816": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "基辅",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "1817": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1818": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1819": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1820": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1821": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1822": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1823": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1824": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1825": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1826": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1827": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1828": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1829": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1830": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1831": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "1901": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1902": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1903": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1904": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1905": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1906": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1907": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "利佩茨克",
+    "tier": "town"
+   }
+  },
+  "1908": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "叶列茨",
+    "tier": "town"
+   }
+  },
+  "1909": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1910": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1911": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1912": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "苏梅",
+    "tier": "town"
+   }
+  },
+  "1913": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1914": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1915": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1916": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1917": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1918": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "乌曼",
+    "tier": "town"
+   }
+  },
+  "1919": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "文尼察",
+    "tier": "city"
+   }
+  },
+  "1920": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1921": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1922": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1923": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1924": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1925": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1926": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "1927": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1928": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1929": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "1930": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "1931": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2001": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2002": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2003": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2004": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2005": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "坦波夫",
+    "tier": "city"
+   }
+  },
+  "2006": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2007": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2008": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2009": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2010": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2011": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2012": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2013": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2014": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2015": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2016": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2017": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2018": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2019": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2020": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2021": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2022": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2023": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2024": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2025": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2026": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2027": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2028": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2029": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2030": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2031": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2101": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2102": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "奔萨",
+    "tier": "city"
+   }
+  },
+  "2103": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2104": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2105": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2106": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2107": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2108": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "沃罗涅日",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "2109": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2110": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2111": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2112": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2113": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2114": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2115": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2116": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "克列缅丘格",
+    "tier": "city"
+   }
+  },
+  "2117": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2118": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2119": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2120": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2121": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "基什尼奥夫",
+    "tier": "city"
+   }
+  },
+  "2122": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2123": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2124": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2125": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2126": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2127": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2128": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2129": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2130": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2131": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2201": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2202": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2203": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2204": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2205": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2206": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2207": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2208": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2209": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2210": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "别尔哥罗德",
+    "tier": "town"
+   }
+  },
+  "2211": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "哈尔科夫",
+    "tier": "metro",
+    "factory": true
+   }
+  },
+  "2212": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2213": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "波尔塔瓦",
+    "tier": "city"
+   }
+  },
+  "2214": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2215": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2216": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2217": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2218": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2219": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2220": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2221": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2222": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "雅西",
+    "tier": "city"
+   }
+  },
+  "2223": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2224": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2225": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2226": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2227": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2228": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2229": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2230": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2231": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2301": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2302": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2303": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2304": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2305": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2306": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2307": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2308": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2309": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2310": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2311": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2312": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2313": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2314": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2315": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2316": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2317": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2318": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "尼古拉耶夫",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "2319": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2320": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2321": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2322": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2323": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "加拉茨",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "2324": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2325": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "普洛耶什蒂",
+    "tier": "city",
+    "oil": true
+   }
+  },
+  "2326": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2327": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2328": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2329": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2330": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2331": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2401": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2402": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2403": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2404": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2405": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2406": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2407": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2408": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2409": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2410": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2411": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2412": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2413": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2414": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "第聂伯罗彼得罗夫斯克",
+    "tier": "metro",
+    "factory": true
+   }
+  },
+  "2415": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2416": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2417": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "赫尔松",
+    "tier": "town"
+   }
+  },
+  "2418": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2419": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2420": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2421": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2422": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2423": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2424": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2425": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "布加勒斯特",
+    "tier": "vp",
+    "vp": 1
+   }
+  },
+  "2426": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2427": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2428": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2429": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2430": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2431": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2501": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2502": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "萨拉托夫",
+    "tier": "city"
+   }
+  },
+  "2503": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2504": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2505": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2506": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2507": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2508": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2509": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2510": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2511": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "斯拉维扬斯克",
+    "tier": "town"
+   }
+  },
+  "2512": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2513": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2514": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2515": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2516": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2517": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2518": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2519": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2520": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2521": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2522": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2523": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2524": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2525": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2526": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2527": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2528": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2529": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2530": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2531": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2601": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2602": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2603": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2604": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2605": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2606": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2607": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2608": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2609": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2610": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "伏罗希洛夫格勒",
+    "tier": "city"
+   }
+  },
+  "2611": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "斯大林诺",
+    "tier": "metro",
+    "factory": true
+   }
+  },
+  "2612": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2613": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2614": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2615": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2616": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2617": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2618": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2619": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2620": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2621": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2622": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2623": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2624": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "康斯坦察",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "2625": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2626": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2627": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2628": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2629": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2630": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "索菲亚",
+    "tier": "metro"
+   }
+  },
+  "2631": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2701": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2702": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2703": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2704": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2705": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2706": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2707": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2708": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2709": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2710": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2711": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2712": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2713": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "马里乌波尔",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "2714": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2715": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2716": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2717": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2718": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2719": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2720": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2721": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2722": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2723": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2724": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2725": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2726": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2727": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2728": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2729": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "普罗夫迪夫",
+    "tier": "city"
+   }
+  },
+  "2730": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "2731": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2801": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2802": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2803": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2804": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "斯大林格勒",
+    "tier": "vp",
+    "vp": 1,
+    "factory": true
+   }
+  },
+  "2805": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2806": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2807": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2808": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2809": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2810": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "沙赫特",
+    "tier": "town"
+   }
+  },
+  "2811": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2812": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "塔甘罗格",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "2813": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2814": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2815": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2816": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2817": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2818": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "辛菲罗波尔",
+    "tier": "city"
+   }
+  },
+  "2819": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2820": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2821": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2822": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2823": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2824": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2825": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2826": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2827": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2828": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2829": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2830": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2831": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2901": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2902": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2903": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2904": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "2905": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2906": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2907": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2908": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2909": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2910": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2911": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "罗斯托夫",
+    "tier": "vp",
+    "vp": 1,
+    "factory": true,
+    "port": true,
+    "factoryProvisional": true
+   }
+  },
+  "2912": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2913": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2914": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2915": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2916": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2917": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2918": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "2919": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2920": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2921": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2922": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2923": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2924": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2925": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2926": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2927": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2928": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2929": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2930": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "2931": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3001": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3002": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3003": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3004": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3005": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3006": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3007": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3008": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3009": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3010": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3011": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3012": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3013": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3014": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3015": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3016": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3017": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3018": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "塞瓦斯托波尔",
+    "tier": "vp",
+    "vp": 1,
+    "port": true
+   }
+  },
+  "3019": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3020": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3021": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3022": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3023": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3024": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3025": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3026": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3027": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3028": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3029": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3030": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3031": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3101": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3102": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3103": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3104": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3105": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3106": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3107": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3108": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3109": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3110": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3111": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3112": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3113": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3114": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3115": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3116": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "刻赤",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "3117": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3118": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3119": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3120": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3121": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3122": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3123": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3124": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3125": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3126": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3127": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3128": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3129": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3130": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3131": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3201": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3202": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3203": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3204": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3205": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3206": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3207": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3208": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3209": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3210": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3211": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3212": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3213": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3214": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3215": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3216": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3217": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3218": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3219": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3220": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3221": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3222": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3223": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3224": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3225": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3226": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3227": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3228": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3229": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3230": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3231": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3301": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3302": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3303": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3304": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3305": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3306": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3307": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "埃利斯塔",
+    "tier": "town"
+   }
+  },
+  "3308": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3309": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3310": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3311": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3312": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3313": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "克拉斯诺达尔",
+    "tier": "city"
+   }
+  },
+  "3314": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3315": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3316": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3317": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3318": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3319": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3320": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3321": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3322": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3323": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3324": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3325": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3326": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3327": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3328": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3329": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3330": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3331": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3401": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3402": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3403": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3404": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3405": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3406": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3407": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3408": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3409": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3410": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3411": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3412": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "迈科普",
+    "tier": "town",
+    "oil": true
+   }
+  },
+  "3413": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3414": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3415": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3416": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3417": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3418": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3419": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3420": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3421": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3422": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3423": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3424": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3425": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3426": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3427": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3428": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3429": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3430": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3431": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3501": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3502": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3503": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3504": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3505": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3506": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3507": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3508": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3509": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3510": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3511": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3512": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3513": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3514": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3515": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3516": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3517": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3518": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3519": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3520": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3521": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3522": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3523": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3524": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3525": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3526": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3527": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3528": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3529": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3530": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3531": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3601": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3602": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3603": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3604": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3605": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3606": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3607": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3608": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3609": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "皮亚季戈尔斯克",
+    "tier": "town"
+   }
+  },
+  "3610": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3611": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3612": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3613": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3614": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3615": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "新罗西斯克",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "3616": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3617": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3618": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3619": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3620": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3621": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3622": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3623": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3624": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3625": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3626": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3627": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3628": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3629": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3630": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3631": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3701": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3702": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3703": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3704": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3705": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3706": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3707": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3708": {
+   "terrain": "swamp",
+   "source": "city-merged",
+   "city": {
+    "name": "莫兹多克",
+    "tier": "town"
+   }
+  },
+  "3709": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3710": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3711": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3712": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3713": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3714": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "索契",
+    "tier": "town"
+   }
+  },
+  "3715": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3716": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3717": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3718": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3719": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3720": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3721": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3722": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3723": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3724": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3725": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3726": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3727": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3728": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3729": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3730": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3731": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3801": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3802": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3803": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3804": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3805": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3806": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3807": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3808": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3809": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3810": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3811": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3812": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3813": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3814": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3815": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3816": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3817": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3818": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3819": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3820": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3821": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3822": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3823": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3824": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3825": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3826": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3827": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3828": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3829": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3830": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3831": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3901": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3902": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3903": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3904": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3905": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3906": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3907": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "格罗兹尼",
+    "tier": "vp",
+    "vp": 1,
+    "oil": true
+   }
+  },
+  "3908": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3909": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3910": {
+   "terrain": "mountain",
+   "source": "provisional-photointerp"
+  },
+  "3911": {
+   "terrain": "clear",
+   "source": "provisional-photointerp"
+  },
+  "3912": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3913": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3914": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3915": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3916": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3917": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3918": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3919": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3920": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3921": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3922": {
+   "terrain": "swamp",
+   "source": "provisional-photointerp"
+  },
+  "3923": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3924": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3925": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3926": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3927": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3928": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3929": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3930": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "3931": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4001": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4002": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4003": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4004": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4005": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4006": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4007": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4008": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4009": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4010": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4011": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4012": {
+   "terrain": "clear",
+   "source": "city-merged",
+   "city": {
+    "name": "巴统",
+    "tier": "city",
+    "port": true
+   }
+  },
+  "4013": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4014": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4015": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4016": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4017": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4018": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4019": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4020": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4021": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4022": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4023": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4024": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4025": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4026": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4027": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4028": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4029": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4030": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  },
+  "4031": {
+   "terrain": "water",
+   "source": "provisional-photointerp"
+  }
+ },
+ "riverEdges": [
+  [
+   "2804",
+   "2803",
+   "N"
+  ],
+  [
+   "2803",
+   "2802",
+   "N"
+  ],
+  [
+   "2802",
+   "2902",
+   "NE"
+  ],
+  [
+   "2902",
+   "3002",
+   "SE"
+  ],
+  [
+   "3002",
+   "3102",
+   "NE"
+  ],
+  [
+   "3102",
+   "3101",
+   "N"
+  ],
+  [
+   "3101",
+   "3201",
+   "SE"
+  ],
+  [
+   "3201",
+   "3301",
+   "NE"
+  ],
+  [
+   "2804",
+   "2805",
+   "S"
+  ],
+  [
+   "2805",
+   "2906",
+   "SE"
+  ],
+  [
+   "2906",
+   "2907",
+   "S"
+  ],
+  [
+   "2907",
+   "3007",
+   "SE"
+  ],
+  [
+   "3007",
+   "3107",
+   "NE"
+  ],
+  [
+   "3107",
+   "3108",
+   "S"
+  ],
+  [
+   "3108",
+   "3208",
+   "SE"
+  ],
+  [
+   "3208",
+   "3309",
+   "SE"
+  ],
+  [
+   "3309",
+   "3409",
+   "SE"
+  ],
+  [
+   "1709",
+   "1708",
+   "N"
+  ],
+  [
+   "1708",
+   "1608",
+   "SW"
+  ],
+  [
+   "1608",
+   "1607",
+   "N"
+  ],
+  [
+   "1607",
+   "1606",
+   "N"
+  ],
+  [
+   "1606",
+   "1605",
+   "N"
+  ],
+  [
+   "1605",
+   "1604",
+   "N"
+  ],
+  [
+   "1604",
+   "1603",
+   "N"
+  ],
+  [
+   "1603",
+   "1503",
+   "NW"
+  ],
+  [
+   "1503",
+   "1502",
+   "N"
+  ],
+  [
+   "1502",
+   "1501",
+   "N"
+  ],
+  [
+   "2108",
+   "2109",
+   "S"
+  ],
+  [
+   "2109",
+   "2209",
+   "SE"
+  ],
+  [
+   "2209",
+   "2309",
+   "NE"
+  ],
+  [
+   "2309",
+   "2409",
+   "SE"
+  ],
+  [
+   "2409",
+   "2509",
+   "NE"
+  ],
+  [
+   "2509",
+   "2608",
+   "NE"
+  ],
+  [
+   "2608",
+   "2708",
+   "NE"
+  ],
+  [
+   "2708",
+   "2808",
+   "SE"
+  ],
+  [
+   "2808",
+   "2908",
+   "NE"
+  ],
+  [
+   "2908",
+   "2909",
+   "S"
+  ],
+  [
+   "2909",
+   "2910",
+   "S"
+  ],
+  [
+   "2910",
+   "2810",
+   "SW"
+  ],
+  [
+   "2810",
+   "2811",
+   "S"
+  ],
+  [
+   "2811",
+   "2911",
+   "NE"
+  ],
+  [
+   "2210",
+   "2211",
+   "S"
+  ],
+  [
+   "2211",
+   "2311",
+   "NE"
+  ],
+  [
+   "2311",
+   "2411",
+   "SE"
+  ],
+  [
+   "2411",
+   "2511",
+   "NE"
+  ],
+  [
+   "2511",
+   "2611",
+   "SE"
+  ],
+  [
+   "2611",
+   "2711",
+   "NE"
+  ],
+  [
+   "2711",
+   "2811",
+   "SE"
+  ],
+  [
+   "2710",
+   "2810",
+   "SE"
+  ],
+  [
+   "0910",
+   "1010",
+   "SE"
+  ],
+  [
+   "1010",
+   "1111",
+   "SE"
+  ],
+  [
+   "1111",
+   "1211",
+   "SE"
+  ],
+  [
+   "1211",
+   "1212",
+   "S"
+  ],
+  [
+   "1212",
+   "1113",
+   "SW"
+  ],
+  [
+   "1113",
+   "1114",
+   "S"
+  ],
+  [
+   "1114",
+   "1214",
+   "SE"
+  ],
+  [
+   "1214",
+   "1314",
+   "NE"
+  ],
+  [
+   "1314",
+   "1414",
+   "SE"
+  ],
+  [
+   "1414",
+   "1514",
+   "NE"
+  ],
+  [
+   "1514",
+   "1515",
+   "S"
+  ],
+  [
+   "1515",
+   "1615",
+   "SE"
+  ],
+  [
+   "1615",
+   "1715",
+   "NE"
+  ],
+  [
+   "1715",
+   "1716",
+   "S"
+  ],
+  [
+   "1716",
+   "1816",
+   "SE"
+  ],
+  [
+   "1816",
+   "1916",
+   "NE"
+  ],
+  [
+   "1916",
+   "2016",
+   "SE"
+  ],
+  [
+   "2016",
+   "2116",
+   "NE"
+  ],
+  [
+   "2116",
+   "2216",
+   "SE"
+  ],
+  [
+   "2216",
+   "2316",
+   "NE"
+  ],
+  [
+   "2316",
+   "2415",
+   "NE"
+  ],
+  [
+   "2415",
+   "2414",
+   "N"
+  ],
+  [
+   "2414",
+   "2315",
+   "SW"
+  ],
+  [
+   "2315",
+   "2316",
+   "S"
+  ],
+  [
+   "2316",
+   "2317",
+   "S"
+  ],
+  [
+   "2317",
+   "2318",
+   "S"
+  ],
+  [
+   "1510",
+   "1511",
+   "S"
+  ],
+  [
+   "1511",
+   "1611",
+   "SE"
+  ],
+  [
+   "1611",
+   "1711",
+   "NE"
+  ],
+  [
+   "1711",
+   "1811",
+   "SE"
+  ],
+  [
+   "1811",
+   "1912",
+   "SE"
+  ],
+  [
+   "1912",
+   "1913",
+   "S"
+  ],
+  [
+   "1913",
+   "1914",
+   "S"
+  ],
+  [
+   "1914",
+   "1814",
+   "SW"
+  ],
+  [
+   "1814",
+   "1815",
+   "S"
+  ],
+  [
+   "1412",
+   "1413",
+   "S"
+  ],
+  [
+   "1413",
+   "1314",
+   "SW"
+  ],
+  [
+   "1314",
+   "1315",
+   "S"
+  ],
+  [
+   "1914",
+   "2014",
+   "SE"
+  ],
+  [
+   "2014",
+   "2115",
+   "SE"
+  ],
+  [
+   "2115",
+   "2116",
+   "S"
+  ],
+  [
+   "1213",
+   "1113",
+   "NW"
+  ],
+  [
+   "1114",
+   "1014",
+   "SW"
+  ],
+  [
+   "1014",
+   "0914",
+   "NW"
+  ],
+  [
+   "0914",
+   "0814",
+   "SW"
+  ],
+  [
+   "0814",
+   "0813",
+   "N"
+  ],
+  [
+   "0813",
+   "0713",
+   "NW"
+  ],
+  [
+   "0713",
+   "0613",
+   "SW"
+  ],
+  [
+   "0613",
+   "0513",
+   "NW"
+  ],
+  [
+   "0513",
+   "0413",
+   "SW"
+  ],
+  [
+   "0916",
+   "0917",
+   "S"
+  ],
+  [
+   "0917",
+   "0817",
+   "SW"
+  ],
+  [
+   "0817",
+   "0717",
+   "NW"
+  ],
+  [
+   "0717",
+   "0617",
+   "SW"
+  ],
+  [
+   "0617",
+   "0517",
+   "NW"
+  ],
+  [
+   "0517",
+   "0518",
+   "S"
+  ],
+  [
+   "0518",
+   "0418",
+   "SW"
+  ],
+  [
+   "1126",
+   "1125",
+   "N"
+  ],
+  [
+   "1125",
+   "1025",
+   "SW"
+  ],
+  [
+   "1025",
+   "1024",
+   "N"
+  ],
+  [
+   "1024",
+   "0924",
+   "NW"
+  ],
+  [
+   "0924",
+   "0923",
+   "N"
+  ],
+  [
+   "0923",
+   "0922",
+   "N"
+  ],
+  [
+   "0922",
+   "0822",
+   "SW"
+  ],
+  [
+   "0822",
+   "0722",
+   "NW"
+  ],
+  [
+   "0722",
+   "0622",
+   "SW"
+  ],
+  [
+   "0622",
+   "0522",
+   "NW"
+  ],
+  [
+   "1422",
+   "1423",
+   "S"
+  ],
+  [
+   "1423",
+   "1324",
+   "SW"
+  ],
+  [
+   "1324",
+   "1325",
+   "S"
+  ],
+  [
+   "1325",
+   "1225",
+   "SW"
+  ],
+  [
+   "1225",
+   "1125",
+   "NW"
+  ],
+  [
+   "0922",
+   "0921",
+   "N"
+  ],
+  [
+   "0921",
+   "1021",
+   "SE"
+  ],
+  [
+   "1021",
+   "1020",
+   "N"
+  ],
+  [
+   "1020",
+   "1120",
+   "NE"
+  ],
+  [
+   "1120",
+   "1121",
+   "S"
+  ],
+  [
+   "1121",
+   "1221",
+   "SE"
+  ],
+  [
+   "1221",
+   "1321",
+   "NE"
+  ],
+  [
+   "1321",
+   "1320",
+   "N"
+  ],
+  [
+   "1522",
+   "1622",
+   "SE"
+  ],
+  [
+   "1622",
+   "1723",
+   "SE"
+  ],
+  [
+   "1723",
+   "1823",
+   "SE"
+  ],
+  [
+   "1823",
+   "1923",
+   "NE"
+  ],
+  [
+   "1923",
+   "2022",
+   "NE"
+  ],
+  [
+   "2022",
+   "2122",
+   "NE"
+  ],
+  [
+   "2122",
+   "2222",
+   "SE"
+  ],
+  [
+   "2222",
+   "2322",
+   "NE"
+  ],
+  [
+   "2322",
+   "2422",
+   "SE"
+  ],
+  [
+   "1724",
+   "1824",
+   "SE"
+  ],
+  [
+   "1824",
+   "1924",
+   "NE"
+  ],
+  [
+   "1924",
+   "2024",
+   "SE"
+  ],
+  [
+   "2024",
+   "2124",
+   "NE"
+  ],
+  [
+   "2124",
+   "2223",
+   "NE"
+  ],
+  [
+   "2223",
+   "2323",
+   "NE"
+  ],
+  [
+   "1919",
+   "2019",
+   "SE"
+  ],
+  [
+   "2019",
+   "2119",
+   "NE"
+  ],
+  [
+   "2119",
+   "2218",
+   "NE"
+  ],
+  [
+   "2218",
+   "2318",
+   "NE"
+  ],
+  [
+   "1130",
+   "1230",
+   "SE"
+  ],
+  [
+   "1230",
+   "1330",
+   "NE"
+  ],
+  [
+   "1330",
+   "1430",
+   "SE"
+  ],
+  [
+   "1430",
+   "1429",
+   "N"
+  ],
+  [
+   "1429",
+   "1529",
+   "NE"
+  ],
+  [
+   "1529",
+   "1629",
+   "SE"
+  ],
+  [
+   "1629",
+   "1729",
+   "NE"
+  ],
+  [
+   "1729",
+   "1730",
+   "S"
+  ],
+  [
+   "1730",
+   "1829",
+   "NE"
+  ],
+  [
+   "1829",
+   "1929",
+   "NE"
+  ],
+  [
+   "1929",
+   "2029",
+   "SE"
+  ],
+  [
+   "2029",
+   "2028",
+   "N"
+  ],
+  [
+   "2028",
+   "2128",
+   "NE"
+  ],
+  [
+   "2128",
+   "2228",
+   "SE"
+  ],
+  [
+   "2228",
+   "2227",
+   "N"
+  ],
+  [
+   "2227",
+   "2327",
+   "NE"
+  ],
+  [
+   "2327",
+   "2326",
+   "N"
+  ],
+  [
+   "2326",
+   "2325",
+   "N"
+  ],
+  [
+   "2325",
+   "2425",
+   "SE"
+  ],
+  [
+   "1428",
+   "1529",
+   "SE"
+  ],
+  [
+   "1529",
+   "1528",
+   "N"
+  ],
+  [
+   "1528",
+   "1628",
+   "SE"
+  ],
+  [
+   "1628",
+   "1729",
+   "SE"
+  ],
+  [
+   "0609",
+   "0509",
+   "NW"
+  ],
+  [
+   "0509",
+   "0508",
+   "N"
+  ],
+  [
+   "0508",
+   "0507",
+   "N"
+  ],
+  [
+   "0510",
+   "0410",
+   "SW"
+  ],
+  [
+   "3309",
+   "3310",
+   "S"
+  ],
+  [
+   "3310",
+   "3311",
+   "S"
+  ],
+  [
+   "3311",
+   "3211",
+   "SW"
+  ],
+  [
+   "3211",
+   "3212",
+   "S"
+  ],
+  [
+   "3212",
+   "3113",
+   "SW"
+  ],
+  [
+   "3707",
+   "3807",
+   "SE"
+  ],
+  [
+   "3807",
+   "3907",
+   "NE"
+  ],
+  [
+   "3907",
+   "3908",
+   "S"
+  ]
+ ],
+ "lakeEdges": [
+  [
+   "0103",
+   "0203"
+  ],
+  [
+   "0104",
+   "0203"
+  ],
+  [
+   "0105",
+   "0106"
+  ],
+  [
+   "0106",
+   "0205"
+  ],
+  [
+   "0108",
+   "0208"
+  ],
+  [
+   "0109",
+   "0208"
+  ],
+  [
+   "0112",
+   "0212"
+  ],
+  [
+   "0113",
+   "0212"
+  ],
+  [
+   "0113",
+   "0213"
+  ],
+  [
+   "0114",
+   "0213"
+  ],
+  [
+   "0125",
+   "0126"
+  ],
+  [
+   "0125",
+   "0225"
+  ],
+  [
+   "0130",
+   "0131"
+  ],
+  [
+   "0131",
+   "0230"
+  ],
+  [
+   "0202",
+   "0203"
+  ],
+  [
+   "0202",
+   "0303"
+  ],
+  [
+   "0203",
+   "0204"
+  ],
+  [
+   "0203",
+   "0304"
+  ],
+  [
+   "0205",
+   "0206"
+  ],
+  [
+   "0205",
+   "0306"
+  ],
+  [
+   "0207",
+   "0208"
+  ],
+  [
+   "0207",
+   "0308"
+  ],
+  [
+   "0208",
+   "0209"
+  ],
+  [
+   "0208",
+   "0309"
+  ],
+  [
+   "0210",
+   "0311"
+  ],
+  [
+   "0211",
+   "0212"
+  ],
+  [
+   "0211",
+   "0311"
+  ],
+  [
+   "0211",
+   "0312"
+  ],
+  [
+   "0213",
+   "0214"
+  ],
+  [
+   "0213",
+   "0314"
+  ],
+  [
+   "0216",
+   "0317"
+  ],
+  [
+   "0217",
+   "0317"
+  ],
+  [
+   "0222",
+   "0323"
+  ],
+  [
+   "0223",
+   "0323"
+  ],
+  [
+   "0223",
+   "0324"
+  ],
+  [
+   "0224",
+   "0225"
+  ],
+  [
+   "0224",
+   "0324"
+  ],
+  [
+   "0224",
+   "0325"
+  ],
+  [
+   "0230",
+   "0231"
+  ],
+  [
+   "0231",
+   "0331"
+  ],
+  [
+   "0302",
+   "0303"
+  ],
+  [
+   "0303",
+   "0304"
+  ],
+  [
+   "0303",
+   "0402"
+  ],
+  [
+   "0304",
+   "0403"
+  ],
+  [
+   "0305",
+   "0306"
+  ],
+  [
+   "0306",
+   "0405"
+  ],
+  [
+   "0307",
+   "0308"
+  ],
+  [
+   "0307",
+   "0407"
+  ],
+  [
+   "0308",
+   "0309"
+  ],
+  [
+   "0309",
+   "0408"
+  ],
+  [
+   "0309",
+   "0409"
+  ],
+  [
+   "0310",
+   "0311"
+  ],
+  [
+   "0310",
+   "0409"
+  ],
+  [
+   "0310",
+   "0410"
+  ],
+  [
+   "0311",
+   "0411"
+  ],
+  [
+   "0312",
+   "0411"
+  ],
+  [
+   "0313",
+   "0314"
+  ],
+  [
+   "0314",
+   "0413"
+  ],
+  [
+   "0314",
+   "0414"
+  ],
+  [
+   "0315",
+   "0414"
+  ],
+  [
+   "0316",
+   "0317"
+  ],
+  [
+   "0316",
+   "0416"
+  ],
+  [
+   "0317",
+   "0318"
+  ],
+  [
+   "0318",
+   "0417"
+  ],
+  [
+   "0318",
+   "0418"
+  ],
+  [
+   "0319",
+   "0418"
+  ],
+  [
+   "0322",
+   "0323"
+  ],
+  [
+   "0322",
+   "0422"
+  ],
+  [
+   "0331",
+   "0431"
+  ],
+  [
+   "0402",
+   "0403"
+  ],
+  [
+   "0403",
+   "0404"
+  ],
+  [
+   "0403",
+   "0503"
+  ],
+  [
+   "0403",
+   "0504"
+  ],
+  [
+   "0405",
+   "0406"
+  ],
+  [
+   "0406",
+   "0407"
+  ],
+  [
+   "0406",
+   "0506"
+  ],
+  [
+   "0406",
+   "0507"
+  ],
+  [
+   "0410",
+   "0411"
+  ],
+  [
+   "0411",
+   "0412"
+  ],
+  [
+   "0411",
+   "0511"
+  ],
+  [
+   "0411",
+   "0512"
+  ],
+  [
+   "0414",
+   "0415"
+  ],
+  [
+   "0415",
+   "0416"
+  ],
+  [
+   "0415",
+   "0515"
+  ],
+  [
+   "0415",
+   "0516"
+  ],
+  [
+   "0418",
+   "0419"
+  ],
+  [
+   "0419",
+   "0519"
+  ],
+  [
+   "0419",
+   "0520"
+  ],
+  [
+   "0420",
+   "0520"
+  ],
+  [
+   "0421",
+   "0422"
+  ],
+  [
+   "0421",
+   "0522"
+  ],
+  [
+   "0430",
+   "0431"
+  ],
+  [
+   "0431",
+   "0531"
+  ],
+  [
+   "0520",
+   "0521"
+  ],
+  [
+   "0521",
+   "0522"
+  ],
+  [
+   "0521",
+   "0620"
+  ],
+  [
+   "0521",
+   "0621"
+  ],
+  [
+   "0531",
+   "0631"
+  ],
+  [
+   "0630",
+   "0631"
+  ],
+  [
+   "0631",
+   "0731"
+  ],
+  [
+   "0731",
+   "0831"
+  ],
+  [
+   "0803",
+   "0904"
+  ],
+  [
+   "0804",
+   "0904"
+  ],
+  [
+   "0830",
+   "0831"
+  ],
+  [
+   "0831",
+   "0931"
+  ],
+  [
+   "0903",
+   "0904"
+  ],
+  [
+   "0903",
+   "1003"
+  ],
+  [
+   "0904",
+   "0905"
+  ],
+  [
+   "0904",
+   "1004"
+  ],
+  [
+   "0931",
+   "1031"
+  ],
+  [
+   "1002",
+   "1003"
+  ],
+  [
+   "1003",
+   "1004"
+  ],
+  [
+   "1003",
+   "1103"
+  ],
+  [
+   "1003",
+   "1104"
+  ],
+  [
+   "1030",
+   "1031"
+  ],
+  [
+   "1031",
+   "1131"
+  ],
+  [
+   "1131",
+   "1231"
+  ],
+  [
+   "1230",
+   "1231"
+  ],
+  [
+   "1231",
+   "1331"
+  ],
+  [
+   "1331",
+   "1431"
+  ],
+  [
+   "1430",
+   "1431"
+  ],
+  [
+   "1431",
+   "1531"
+  ],
+  [
+   "1531",
+   "1631"
+  ],
+  [
+   "1630",
+   "1631"
+  ],
+  [
+   "1631",
+   "1731"
+  ],
+  [
+   "1731",
+   "1831"
+  ],
+  [
+   "1830",
+   "1831"
+  ],
+  [
+   "1831",
+   "1931"
+  ],
+  [
+   "1931",
+   "2031"
+  ],
+  [
+   "2030",
+   "2031"
+  ],
+  [
+   "2031",
+   "2131"
+  ],
+  [
+   "2131",
+   "2231"
+  ],
+  [
+   "2230",
+   "2231"
+  ],
+  [
+   "2231",
+   "2331"
+  ],
+  [
+   "2318",
+   "2418"
+  ],
+  [
+   "2319",
+   "2418"
+  ],
+  [
+   "2320",
+   "2420"
+  ],
+  [
+   "2321",
+   "2420"
+  ],
+  [
+   "2331",
+   "2431"
+  ],
+  [
+   "2417",
+   "2418"
+  ],
+  [
+   "2417",
+   "2518"
+  ],
+  [
+   "2418",
+   "2419"
+  ],
+  [
+   "2419",
+   "2420"
+  ],
+  [
+   "2419",
+   "2519"
+  ],
+  [
+   "2419",
+   "2520"
+  ],
+  [
+   "2420",
+   "2421"
+  ],
+  [
+   "2421",
+   "2521"
+  ],
+  [
+   "2421",
+   "2522"
+  ],
+  [
+   "2422",
+   "2522"
+  ],
+  [
+   "2430",
+   "2431"
+  ],
+  [
+   "2431",
+   "2531"
+  ],
+  [
+   "2517",
+   "2518"
+  ],
+  [
+   "2518",
+   "2617"
+  ],
+  [
+   "2522",
+   "2523"
+  ],
+  [
+   "2523",
+   "2622"
+  ],
+  [
+   "2523",
+   "2623"
+  ],
+  [
+   "2524",
+   "2623"
+  ],
+  [
+   "2617",
+   "2618"
+  ],
+  [
+   "2617",
+   "2718"
+  ],
+  [
+   "2623",
+   "2624"
+  ],
+  [
+   "2624",
+   "2724"
+  ],
+  [
+   "2714",
+   "2814"
+  ],
+  [
+   "2715",
+   "2814"
+  ],
+  [
+   "2715",
+   "2815"
+  ],
+  [
+   "2716",
+   "2815"
+  ],
+  [
+   "2717",
+   "2718"
+  ],
+  [
+   "2718",
+   "2817"
+  ],
+  [
+   "2718",
+   "2818"
+  ],
+  [
+   "2719",
+   "2818"
+  ],
+  [
+   "2724",
+   "2725"
+  ],
+  [
+   "2725",
+   "2824"
+  ],
+  [
+   "2725",
+   "2825"
+  ],
+  [
+   "2726",
+   "2825"
+  ],
+  [
+   "2726",
+   "2826"
+  ],
+  [
+   "2727",
+   "2826"
+  ],
+  [
+   "2727",
+   "2827"
+  ],
+  [
+   "2728",
+   "2827"
+  ],
+  [
+   "2728",
+   "2828"
+  ],
+  [
+   "2729",
+   "2828"
+  ],
+  [
+   "2729",
+   "2829"
+  ],
+  [
+   "2730",
+   "2829"
+  ],
+  [
+   "2730",
+   "2830"
+  ],
+  [
+   "2731",
+   "2830"
+  ],
+  [
+   "2731",
+   "2831"
+  ],
+  [
+   "2812",
+   "2913"
+  ],
+  [
+   "2813",
+   "2814"
+  ],
+  [
+   "2813",
+   "2913"
+  ],
+  [
+   "2813",
+   "2914"
+  ],
+  [
+   "2815",
+   "2816"
+  ],
+  [
+   "2816",
+   "2916"
+  ],
+  [
+   "2818",
+   "2819"
+  ],
+  [
+   "2818",
+   "2919"
+  ],
+  [
+   "2912",
+   "2913"
+  ],
+  [
+   "2913",
+   "3012"
+  ],
+  [
+   "2916",
+   "2917"
+  ],
+  [
+   "2917",
+   "3016"
+  ],
+  [
+   "2917",
+   "3017"
+  ],
+  [
+   "2918",
+   "2919"
+  ],
+  [
+   "2918",
+   "3017"
+  ],
+  [
+   "2919",
+   "3018"
+  ],
+  [
+   "3012",
+   "3013"
+  ],
+  [
+   "3013",
+   "3113"
+  ],
+  [
+   "3013",
+   "3114"
+  ],
+  [
+   "3014",
+   "3114"
+  ],
+  [
+   "3015",
+   "3116"
+  ],
+  [
+   "3016",
+   "3116"
+  ],
+  [
+   "3017",
+   "3018"
+  ],
+  [
+   "3018",
+   "3019"
+  ],
+  [
+   "3018",
+   "3118"
+  ],
+  [
+   "3018",
+   "3119"
+  ],
+  [
+   "3021",
+   "3122"
+  ],
+  [
+   "3022",
+   "3122"
+  ],
+  [
+   "3114",
+   "3115"
+  ],
+  [
+   "3115",
+   "3116"
+  ],
+  [
+   "3115",
+   "3214"
+  ],
+  [
+   "3116",
+   "3117"
+  ],
+  [
+   "3116",
+   "3215"
+  ],
+  [
+   "3116",
+   "3216"
+  ],
+  [
+   "3121",
+   "3122"
+  ],
+  [
+   "3122",
+   "3123"
+  ],
+  [
+   "3122",
+   "3221"
+  ],
+  [
+   "3122",
+   "3222"
+  ],
+  [
+   "3214",
+   "3215"
+  ],
+  [
+   "3214",
+   "3315"
+  ],
+  [
+   "3221",
+   "3322"
+  ],
+  [
+   "3222",
+   "3322"
+  ],
+  [
+   "3301",
+   "3401"
+  ],
+  [
+   "3302",
+   "3401"
+  ],
+  [
+   "3302",
+   "3402"
+  ],
+  [
+   "3303",
+   "3402"
+  ],
+  [
+   "3314",
+   "3315"
+  ],
+  [
+   "3314",
+   "3414"
+  ],
+  [
+   "3321",
+   "3322"
+  ],
+  [
+   "3322",
+   "3323"
+  ],
+  [
+   "3322",
+   "3421"
+  ],
+  [
+   "3322",
+   "3422"
+  ],
+  [
+   "3402",
+   "3403"
+  ],
+  [
+   "3403",
+   "3503"
+  ],
+  [
+   "3413",
+   "3414"
+  ],
+  [
+   "3413",
+   "3514"
+  ],
+  [
+   "3421",
+   "3522"
+  ],
+  [
+   "3422",
+   "3522"
+  ],
+  [
+   "3503",
+   "3504"
+  ],
+  [
+   "3504",
+   "3603"
+  ],
+  [
+   "3504",
+   "3604"
+  ],
+  [
+   "3505",
+   "3604"
+  ],
+  [
+   "3513",
+   "3514"
+  ],
+  [
+   "3513",
+   "3613"
+  ],
+  [
+   "3515",
+   "3615"
+  ],
+  [
+   "3516",
+   "3615"
+  ],
+  [
+   "3521",
+   "3522"
+  ],
+  [
+   "3522",
+   "3523"
+  ],
+  [
+   "3522",
+   "3621"
+  ],
+  [
+   "3522",
+   "3622"
+  ],
+  [
+   "3604",
+   "3605"
+  ],
+  [
+   "3605",
+   "3705"
+  ],
+  [
+   "3612",
+   "3613"
+  ],
+  [
+   "3612",
+   "3713"
+  ],
+  [
+   "3613",
+   "3714"
+  ],
+  [
+   "3614",
+   "3615"
+  ],
+  [
+   "3614",
+   "3714"
+  ],
+  [
+   "3615",
+   "3616"
+  ],
+  [
+   "3615",
+   "3715"
+  ],
+  [
+   "3615",
+   "3716"
+  ],
+  [
+   "3621",
+   "3722"
+  ],
+  [
+   "3622",
+   "3722"
+  ],
+  [
+   "3705",
+   "3706"
+  ],
+  [
+   "3705",
+   "3805"
+  ],
+  [
+   "3712",
+   "3713"
+  ],
+  [
+   "3712",
+   "3812"
+  ],
+  [
+   "3713",
+   "3714"
+  ],
+  [
+   "3714",
+   "3715"
+  ],
+  [
+   "3714",
+   "3813"
+  ],
+  [
+   "3714",
+   "3814"
+  ],
+  [
+   "3716",
+   "3816"
+  ],
+  [
+   "3717",
+   "3816"
+  ],
+  [
+   "3721",
+   "3722"
+  ],
+  [
+   "3722",
+   "3723"
+  ],
+  [
+   "3722",
+   "3821"
+  ],
+  [
+   "3722",
+   "3822"
+  ],
+  [
+   "3804",
+   "3805"
+  ],
+  [
+   "3805",
+   "3905"
+  ],
+  [
+   "3811",
+   "3812"
+  ],
+  [
+   "3812",
+   "3912"
+  ],
+  [
+   "3815",
+   "3816"
+  ],
+  [
+   "3816",
+   "3817"
+  ],
+  [
+   "3816",
+   "3916"
+  ],
+  [
+   "3816",
+   "3917"
+  ],
+  [
+   "3821",
+   "3922"
+  ],
+  [
+   "3822",
+   "3922"
+  ],
+  [
+   "3905",
+   "3906"
+  ],
+  [
+   "3906",
+   "4005"
+  ],
+  [
+   "3906",
+   "4006"
+  ],
+  [
+   "3907",
+   "4006"
+  ],
+  [
+   "3907",
+   "4007"
+  ],
+  [
+   "3908",
+   "4007"
+  ],
+  [
+   "3908",
+   "4008"
+  ],
+  [
+   "3909",
+   "4008"
+  ],
+  [
+   "3909",
+   "4009"
+  ],
+  [
+   "3910",
+   "4009"
+  ],
+  [
+   "3910",
+   "4010"
+  ],
+  [
+   "3911",
+   "4010"
+  ],
+  [
+   "3911",
+   "4011"
+  ],
+  [
+   "3912",
+   "3913"
+  ],
+  [
+   "3912",
+   "4011"
+  ],
+  [
+   "3913",
+   "4012"
+  ],
+  [
+   "3921",
+   "3922"
+  ],
+  [
+   "3922",
+   "3923"
+  ],
+  [
+   "3922",
+   "4021"
+  ],
+  [
+   "3922",
+   "4022"
+  ],
+  [
+   "4011",
+   "4012"
+  ],
+  [
+   "4012",
+   "4013"
+  ]
+ ],
+ "frozenEdges": [],
+ "stalinLine": [],
+ "supplySources": {
+  "axis": [
+   "0131",
+   "0231",
+   "0331"
+  ],
+  "soviet": []
+ }
+}
