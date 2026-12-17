@@ -1,0 +1,15 @@
+{
+  "id": "victory_thresholds",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/规则转录笔记.md §1；回合记录表 VP 格（所需胜利点数 轴心/苏联）",
+    "notes": "胜利判定回合：各年末 12 月回合与回合 48。未达阈值时的胜负/平局细则待规则书 21.4 原文。"
+  },
+  "thresholds": [
+    { "turn": 7, "year": 1941, "month": 12, "axis": 10, "soviet": 8 },
+    { "turn": 19, "year": 1942, "month": 12, "axis": 12, "soviet": 6 },
+    { "turn": 31, "year": 1943, "month": 12, "axis": 10, "soviet": 8 },
+    { "turn": 43, "year": 1944, "month": 12, "axis": 7, "soviet": 11 },
+    { "turn": 48, "year": 1945, "month": 5, "axis": 3, "soviet": 14 }
+  ]
+}

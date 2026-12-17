@@ -1,0 +1,24 @@
+{
+  "id": "victory_cities",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/规则转录笔记.md §5.1；玩家辅助卡2 胜利点城市列表（含六角编号）",
+    "notes": "胜利点城市 14 座；柏林/莫斯科各 2 分。年末（12月回合与回合48）计分：己方控制的城市计入己方，处于敌方ZOC(ZOCA)中不计分（勘误）。"
+  },
+  "cities": [
+    { "name": "柏林", "hex": "0327", "originalSide": "axis", "points": 2 },
+    { "name": "维也纳", "hex": "1130", "originalSide": "axis", "points": 1 },
+    { "name": "布拉格", "hex": "0729", "originalSide": "axis", "points": 1 },
+    { "name": "布达佩斯", "hex": "1428", "originalSide": "axis", "points": 1 },
+    { "name": "布加勒斯特", "hex": "2425", "originalSide": "axis", "points": 1 },
+    { "name": "华沙", "hex": "0922", "originalSide": "axis", "points": 1 },
+    { "name": "莫斯科", "hex": "1306", "originalSide": "soviet", "points": 2 },
+    { "name": "列宁格勒", "hex": "0308", "originalSide": "soviet", "points": 1 },
+    { "name": "基辅", "hex": "1816", "originalSide": "soviet", "points": 1 },
+    { "name": "塞瓦斯托波尔", "hex": "3018", "originalSide": "soviet", "points": 1 },
+    { "name": "罗斯托夫", "hex": "2911", "originalSide": "soviet", "points": 1 },
+    { "name": "斯大林格勒", "hex": "2804", "originalSide": "soviet", "points": 1 },
+    { "name": "沃罗涅日", "hex": "2108", "originalSide": "soviet", "points": 1 },
+    { "name": "格罗兹尼", "hex": "3907", "originalSide": "soviet", "points": 1 }
+  ]
+}

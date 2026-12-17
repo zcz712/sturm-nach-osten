@@ -1,0 +1,347 @@
+{
+ "id": "sp_table",
+ "meta": {
+  "source": "official-vmod",
+  "sourceRef": "vmod_extract/规则转录笔记.md §2.1；回合记录表逐月圈数字",
+  "notes": "回合栏圈数字（基础游戏）= 每回合固定补员点：蓝=轴心、红=苏联。轴心另有每控制2个苏联大城市+0.5；苏联另有存活工厂数；双方遣散/逃脱另有回收。"
+ },
+ "monthly": [
+  {
+   "turn": 1,
+   "year": 1941,
+   "month": 6,
+   "axis": 0,
+   "soviet": 3,
+   "note": "1941年6月轴心国不获得补员点；苏联首回合总计3点"
+  },
+  {
+   "turn": 2,
+   "year": 1941,
+   "month": 7,
+   "axis": 1,
+   "soviet": 1
+  },
+  {
+   "turn": 3,
+   "year": 1941,
+   "month": 8,
+   "axis": 1,
+   "soviet": 1
+  },
+  {
+   "turn": 4,
+   "year": 1941,
+   "month": 9,
+   "axis": 1,
+   "soviet": 1
+  },
+  {
+   "turn": 5,
+   "year": 1941,
+   "month": 10,
+   "axis": 1,
+   "soviet": 1
+  },
+  {
+   "turn": 6,
+   "year": 1941,
+   "month": 11,
+   "axis": 1,
+   "soviet": 1
+  },
+  {
+   "turn": 7,
+   "year": 1941,
+   "month": 12,
+   "axis": 1,
+   "soviet": 1
+  },
+  {
+   "turn": 8,
+   "year": 1942,
+   "month": 1,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 9,
+   "year": 1942,
+   "month": 2,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 10,
+   "year": 1942,
+   "month": 3,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 11,
+   "year": 1942,
+   "month": 4,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 12,
+   "year": 1942,
+   "month": 5,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 13,
+   "year": 1942,
+   "month": 6,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 14,
+   "year": 1942,
+   "month": 7,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 15,
+   "year": 1942,
+   "month": 8,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 16,
+   "year": 1942,
+   "month": 9,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 17,
+   "year": 1942,
+   "month": 10,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 18,
+   "year": 1942,
+   "month": 11,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 19,
+   "year": 1942,
+   "month": 12,
+   "axis": 2,
+   "soviet": 2
+  },
+  {
+   "turn": 20,
+   "year": 1943,
+   "month": 1,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 21,
+   "year": 1943,
+   "month": 2,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 22,
+   "year": 1943,
+   "month": 3,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 23,
+   "year": 1943,
+   "month": 4,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 24,
+   "year": 1943,
+   "month": 5,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 25,
+   "year": 1943,
+   "month": 6,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 26,
+   "year": 1943,
+   "month": 7,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 27,
+   "year": 1943,
+   "month": 8,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 28,
+   "year": 1943,
+   "month": 9,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 29,
+   "year": 1943,
+   "month": 10,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 30,
+   "year": 1943,
+   "month": 11,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 31,
+   "year": 1943,
+   "month": 12,
+   "axis": 3,
+   "soviet": 3
+  },
+  {
+   "turn": 32,
+   "year": 1944,
+   "month": 1,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 33,
+   "year": 1944,
+   "month": 2,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 34,
+   "year": 1944,
+   "month": 3,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 35,
+   "year": 1944,
+   "month": 4,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 36,
+   "year": 1944,
+   "month": 5,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 37,
+   "year": 1944,
+   "month": 6,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 38,
+   "year": 1944,
+   "month": 7,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 39,
+   "year": 1944,
+   "month": 8,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 40,
+   "year": 1944,
+   "month": 9,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 41,
+   "year": 1944,
+   "month": 10,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 42,
+   "year": 1944,
+   "month": 11,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 43,
+   "year": 1944,
+   "month": 12,
+   "axis": 3,
+   "soviet": 4
+  },
+  {
+   "turn": 44,
+   "year": 1945,
+   "month": 1,
+   "axis": 3,
+   "soviet": 5
+  },
+  {
+   "turn": 45,
+   "year": 1945,
+   "month": 2,
+   "axis": 3,
+   "soviet": 5
+  },
+  {
+   "turn": 46,
+   "year": 1945,
+   "month": 3,
+   "axis": 3,
+   "soviet": 5
+  },
+  {
+   "turn": 47,
+   "year": 1945,
+   "month": 4,
+   "axis": 3,
+   "soviet": 5
+  },
+  {
+   "turn": 48,
+   "year": 1945,
+   "month": 5,
+   "axis": 3,
+   "soviet": 5
+  }
+ ]
+}

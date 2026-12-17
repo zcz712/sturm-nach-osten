@@ -1,0 +1,185 @@
+{
+  "id": "terrain",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/images_split/地图_r2c3.jpg 右侧「地形效果表」（M0 高清裁切转录 tools/crop_tec.py）；地图_r2c1 堆叠限制面板",
+    "notes": "2026-12-17 自地图右下地形效果表逐格转录。行内文字为图面原文；movement/combat/other 三栏对应表头「对移动的影响/对战斗的影响/其他影响」。格内地形 10 种、格边地形 5 种。7.7.1=战斗章节例外条款，21.2=可选规则「突破斯大林防线」。"
+  },
+  "hexTerrain": [
+    {
+      "id": "clear",
+      "name": "平地",
+      "nameEn": "Clear",
+      "movement": ["进入花费 1 移动力"],
+      "combat": ["-"],
+      "other": ["-"],
+      "facts": { "moveCost": 1 }
+    },
+    {
+      "id": "mountain",
+      "name": "山地",
+      "nameEn": "Mountain",
+      "movement": ["装甲类型单位：进入花费 2 移动力", "其他类型单位：进入花费 1 移动力"],
+      "combat": [
+        "单位免除攻击义务",
+        "山地步兵 攻击·防御时 战斗力x2",
+        "除山地步兵外，其他步兵单位防御时战斗力+1"
+      ],
+      "other": ["-"],
+      "facts": { "moveCostArmor": 2, "moveCostOther": 1 }
+    },
+    {
+      "id": "swamp",
+      "name": "沼泽",
+      "nameEn": "Swamp",
+      "movement": ["轴心国装甲类型单位：进入花费 2 移动力", "其他类型单位：进入花费 1 移动力"],
+      "combat": [
+        "苏军单位免除攻击义务；降雪回合：视为平地",
+        "基础游戏：轴心国单位攻击沼泽应用战斗结果表B",
+        "可选规则：轴心国单位攻击沼泽自动发起「不计损失」"
+      ],
+      "other": ["降雪回合全部封冻 视为平地"],
+      "facts": { "moveCostAxisArmor": 2, "moveCostOther": 1, "crtOverrideB": "basic-game-axis-attack" }
+    },
+    {
+      "id": "major-city",
+      "name": "大城市",
+      "nameEn": "Major City",
+      "movement": ["以同格其他地形为准（忽视城市内的河流）"],
+      "combat": [
+        "单位免除攻击义务",
+        "如有步兵类型单位，遭遇DR/DRi战果时可避免撤退",
+        "进阶游戏：苏联步兵单位在国内大城市防御时战斗力+1"
+      ],
+      "other": ["可以部署补员/增援单位（本国大城市可部署5堆叠值）"],
+      "facts": {}
+    },
+    {
+      "id": "minor-city",
+      "name": "小城市",
+      "nameEn": "Minor City",
+      "movement": ["以同格其他地形为准"],
+      "combat": ["单位免除攻击义务", "如有步兵类型单位，遭遇DRi战果时可避免撤退"],
+      "other": ["可以部署补员/增援单位（本国小城市可部署4堆叠值）"],
+      "facts": {}
+    },
+    {
+      "id": "town",
+      "name": "城镇",
+      "nameEn": "Town",
+      "movement": ["以同格其他地形为准"],
+      "combat": ["单位免除攻击义务"],
+      "other": ["可以部署补员/增援单位（本国城镇可部署3堆叠值）"],
+      "facts": {}
+    },
+    {
+      "id": "oil-well",
+      "name": "产油地",
+      "nameEn": "Oil Well",
+      "movement": ["以同格其他地形为准"],
+      "combat": ["以同格其他地形为准"],
+      "other": ["石油供给地"],
+      "facts": {}
+    },
+    {
+      "id": "port",
+      "name": "港口",
+      "nameEn": "Port",
+      "movement": ["以同格其他地形为准"],
+      "combat": ["以同格其他地形为准"],
+      "other": ["可执行「海上撤退」", "可执行「海上补给」"],
+      "facts": {}
+    },
+    {
+      "id": "coast",
+      "name": "海岸",
+      "nameEn": "Coast",
+      "movement": ["以同格其他地形为准"],
+      "combat": ["以同格其他地形为准"],
+      "other": ["可执行「海上撤退」"],
+      "facts": {}
+    },
+    {
+      "id": "river-in-hex",
+      "name": "河流（格内）",
+      "nameEn": "River (hex)",
+      "movement": ["以同格其他地形为准（无视河流的存在）"],
+      "combat": ["以同格其他地形为准（无视河流的存在）"],
+      "other": ["-"],
+      "facts": {}
+    }
+  ],
+  "edgeTerrain": [
+    {
+      "id": "river-edge",
+      "name": "河流（格边）",
+      "nameEn": "River",
+      "movement": [
+        "封冻时：视为平地格边",
+        "其他情况：跨河进入EZOC格（花费1移动力）"
+      ],
+      "combat": [
+        "封冻时：视为平地格边",
+        "其他情况：免除跨河攻击义务",
+        "跨河攻击战力比向左移动1列（注意7.7.1例外）"
+      ],
+      "other": ["降雪回合：相应河流封冻线东北方向的河流格边封冻"],
+      "facts": { "riverAttackColumnShift": -1 }
+    },
+    {
+      "id": "all-lake-edge",
+      "name": "全湖泊（格边）",
+      "nameEn": "All-Lake",
+      "movement": ["封冻时：视为平地格边", "其他情况：不可跨过"],
+      "combat": ["封冻时：视为平地格边", "其他情况：不可跨过湖泊发起战斗"],
+      "other": ["降雪回合：湖泊封冻", "未封冻时不可建立补给线和铁路线"],
+      "facts": {}
+    },
+    {
+      "id": "strait-edge",
+      "name": "海峡（格边）",
+      "nameEn": "Straits",
+      "movement": ["跨越海峡需要花费全部移动力"],
+      "combat": [
+        "免除跨海峡攻击义务",
+        "跨海峡攻击时防御方战斗力x2（注意7.7.1例外）"
+      ],
+      "other": ["-"],
+      "facts": { "straitDefenseMultiplier": 2 }
+    },
+    {
+      "id": "all-sea-edge",
+      "name": "全海洋（格边）",
+      "nameEn": "All-Sea",
+      "movement": ["不可跨过"],
+      "combat": ["不可战斗", "ZOC不会跨海洋生成"],
+      "other": ["不可建立补给线和铁路线"],
+      "facts": {}
+    },
+    {
+      "id": "stalin-line-edge",
+      "name": "斯大林防线*（格边）",
+      "nameEn": "Stalin Line",
+      "movement": [
+        "轴心国：从外侧跨过进入内侧的EZOC格需要额外1移动力",
+        "其他情况无需额外移动力"
+      ],
+      "combat": [
+        "苏军单位免除对防线外侧轴心国单位的攻击义务",
+        "防线外侧轴心国单位攻击防线内侧苏军单位时战力比向左移动1列（注意21.2例外）"
+      ],
+      "other": ["-"],
+      "facts": { "requiresOptionalRule": "21.2", "assaultColumnShift": -1 }
+    }
+  ],
+  "annotations": [
+    { "id": "border-1941-soviet", "text": "1941年6月苏联国境线（同时也是剧本1的起始线）" },
+    { "id": "border-1941-axis-members", "text": "1941年6月轴心国成员国国境线（匈牙利·罗马尼亚·保加利亚·南斯拉夫）" },
+    { "id": "scenario-starts", "text": "剧本2 – 1942年5月；剧本3 – 1942年11月；剧本4 – 1943年6月；剧本5 – 1944年6月" },
+    { "id": "deployment-divide", "text": "剧本2~5两军部队的部署分界线；剧本2、剧本3起始线从1908格开始向北相互重合" },
+    { "id": "river-freeze-lines", "text": "降雪回合，相应河流封冻线东北方向的河流格边封冻（视为平地地形）。注意有 ◆11月 ◆3月/12月 ◆2月/1月 三种线" },
+    { "id": "soviet-gray-zone-ban", "text": "1941年9月至1944年6月回合（包含这两个回合）苏联单位不能进入灰色地带" },
+    { "id": "vp-city-notes", "text": "控制胜利点城市可以获得胜利点；苏联步兵类型单位在本国胜利点城市格防御时战斗力+1；己方单位可以从本国胜利点城市获取有限的围攻补给（见8.5.2节）；胜利点城市可以部署补员/增援单位（见10.4节）" },
+    { "id": "stalin-line-footnote", "text": "*斯大林防线的效果仅在启用可选规则21.2「突破斯大林防线」时生效，不启用该规则时视为不存在" }
+  ]
+}

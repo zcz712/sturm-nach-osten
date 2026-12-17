@@ -1,0 +1,18 @@
+{
+  "id": "crt_a",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/规则转录笔记.md §3.3；德军玩家战斗辅助卡 + 苏军战斗结果辅助卡双卡交叉验证，CRTB 精准裁切复核",
+    "notes": "轴心国默认战斗结果表。战果代码：DE=防御方被消灭 DX=守灭并互换 DR=守方撤退 DRi=DR城市变体 DD=守方溃散 TX=全部互换 AE=进攻方被消灭 EX=互换 2X=两倍互换 AL=进攻方损伤 -=无效；复合 DRi+AL / DR+AL。"
+  },
+  "columns": ["1:6", "1:5", "1:4", "1:3", "1:2", "1:1", "3:2", "2:1", "3:1", "4:1", "5:1", "6:1", "7:1"],
+  "rows": {
+    "1": ["DRi+AL", "DR+AL", "DR", "DR", "DR", "DR", "DR", "DE", "DE", "DE", "DE", "DE", "DE"],
+    "2": ["-", "DRi+AL", "DRi+AL", "DR+AL", "DR", "DR", "DR", "DR", "DE", "DE", "DE", "DE", "DE"],
+    "3": ["-", "-", "-", "DRi+AL", "DRi+AL", "DRi+AL", "DRi", "DR", "DR", "DE", "DE", "DE", "DE"],
+    "4": ["AE", "-", "-", "-", "-", "-", "-", "DRi", "DRi", "DR", "DE", "DE", "DE"],
+    "5": ["AE", "AE", "AL", "-", "-", "-", "-", "-", "-", "DX", "DE", "DE", "DE"],
+    "6": ["AE", "AE", "AL", "AL", "AL", "-", "TX", "2X", "2X", "EX", "DX", "DE", "DE"]
+  },
+  "bounds": { "minOdds": "1:6", "maxOdds": "7:1", "belowMinResult": "AE", "noAttackBelowMin": true }
+}

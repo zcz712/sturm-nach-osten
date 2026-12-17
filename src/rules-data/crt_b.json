@@ -1,0 +1,18 @@
+{
+  "id": "crt_b",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/规则转录笔记.md §3.4；德苏两卡交叉验证 + CRTB 高清裁切定案",
+    "notes": "苏军默认战斗结果表；雨天/降雪、或防御方处于沼泽时轴心国亦用本表。9:1 列全部 DE（上限比 9:1）。"
+  },
+  "columns": ["1:6", "1:5", "1:4", "1:3", "1:2", "1:1", "3:2", "2:1", "3:1", "4:1", "5:1", "6:1", "7:1", "9:1"],
+  "rows": {
+    "1": ["DRi+AL", "DR+AL", "DR", "DR", "DR", "DR", "DR", "DX", "DE", "DE", "DE", "DE", "DE", "DE"],
+    "2": ["-", "DRi+AL", "DRi+AL", "DR+AL", "DR", "DR", "DR", "DR", "DX", "DE", "DE", "DE", "DE", "DE"],
+    "3": ["AE", "-", "-", "DRi+AL", "DRi+AL", "DRi+AL", "DRi", "DR", "DR", "DX", "DE", "DE", "DE", "DE"],
+    "4": ["AE", "AE", "AL", "-", "-", "-", "-", "DRi", "DRi", "DR", "DE", "DE", "DE", "DE"],
+    "5": ["AE", "AE", "AL", "AL", "AL", "-", "-", "-", "-", "DRi", "DX", "DE", "DE", "DE"],
+    "6": ["AE", "AE", "AL", "AL", "AL", "AL", "TX", "TX", "2X", "2X", "2X", "DX", "DE", "DE"]
+  },
+  "bounds": { "minOdds": "1:6", "maxOdds": "9:1", "belowMinResult": "AE", "noAttackBelowMin": true }
+}

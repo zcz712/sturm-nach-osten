@@ -1,0 +1,27 @@
+{
+  "id": "reinforcements",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/images_split/回合记录表_r1c1~r1c3 回合栏标记直读；图例：✚黑=轴心国（增援）✚白=轴心国（撤退）★红=苏联（增援）★绿=仆从国（重建）",
+    "notes": "回合记录表回合格上的增援/重建标记（基础游戏）。轴心撤退（✚白）在本表未见标记，记入 gaps。具体增援单位构成见各剧本 .vsav 与规则书（待到手）。"
+  },
+  "markers": [
+    { "turn": 2, "year": 1941, "month": 7, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 7, "year": 1941, "month": 12, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 8, "year": 1942, "month": 1, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 9, "year": 1942, "month": 2, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 10, "year": 1942, "month": 3, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 11, "year": 1942, "month": 4, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 12, "year": 1942, "month": 5, "side": "axis", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 21, "year": 1943, "month": 2, "side": "axis", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 29, "year": 1943, "month": 10, "side": "axis", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 37, "year": 1944, "month": 6, "side": "soviet", "kind": "reinforce", "confidence": "official-vmod" },
+    { "turn": 11, "year": 1942, "month": 4, "side": "minor", "kind": "rebuild", "confidence": "official-vmod" },
+    { "turn": 23, "year": 1943, "month": 4, "side": "minor", "kind": "rebuild", "confidence": "official-vmod" },
+    { "turn": 35, "year": 1944, "month": 4, "side": "minor", "kind": "rebuild", "confidence": "official-vmod" },
+    { "turn": 47, "year": 1945, "month": 4, "side": "minor", "kind": "rebuild", "confidence": "official-vmod" }
+  ],
+  "gaps": [
+    { "id": "axis-withdraw-turns", "question": "轴心国撤退（✚白）回合未见标记；撤退规则依赖规则书原文（未到手）", "confidence": "provisional" }
+  ]
+}

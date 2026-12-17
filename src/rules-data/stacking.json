@@ -1,0 +1,15 @@
+{
+  "id": "stacking",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/images_split/地图_r2c1.jpg「堆叠限制」面板直读",
+    "notes": "地图左下面板。另：地图「轴心国增援表」为算子图例样例（GT12 装甲军样例 3·3+；GT21 步兵军样例 2ss 3·6+），非增援清单；增援构成以 .vsav 与规则书为准。"
+  },
+  "maxStackPoints": 7,
+  "maxArmorStackPoints": 5,
+  "checkPoints": [
+    "己方作战移动阶段结束后检查堆叠上限",
+    "己方战斗阶段结束后检查堆叠上限"
+  ],
+  "deploymentExemptFromExistingStack": true
+}

@@ -1,0 +1,6500 @@
+{
+  "id": "units_catalog",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "突击东方.vmod buildFile.xml（脚本化提取 tools/extract_buildfile.py）",
+    "notes": "数值字段（战力/移动力/类型）未包含——印刷在算子图上，待逐图转录或规则书校准；本目录为身份与状态面清单。"
+  },
+  "prototypeNames": [
+    "单位",
+    "工厂单位",
+    "德军10战力",
+    "德军11战力",
+    "德军12战力",
+    "德军13战力",
+    "德军1战力",
+    "德军2战力",
+    "德军3战力",
+    "德军4战力",
+    "德军5战力",
+    "德军6战力",
+    "德军7战力",
+    "德军8战力",
+    "德军9战力",
+    "苏军12战力",
+    "苏军1战力",
+    "苏军2战力",
+    "苏军3战力",
+    "苏军4战力",
+    "苏军5战力",
+    "苏军6战力",
+    "苏军7战力",
+    "苏军8战力",
+    "苏军9战力",
+    "苏军单位",
+    "轴心国单位",
+    "进阶规则苏军单位",
+    "进阶规则轴心国单位"
+  ],
+  "units": [
+    {
+      "gpid": "0",
+      "entryName": "德国第2步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1",
+      "entryName": "德国第2步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "2",
+      "entryName": "德国第4步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "3",
+      "entryName": "德国第5步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "4",
+      "entryName": "德国第6步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "5",
+      "entryName": "德国第6步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "6",
+      "entryName": "德国第7步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "7",
+      "entryName": "德国第8步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "8",
+      "entryName": "德国第9步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "9",
+      "entryName": "德国第11步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "10",
+      "entryName": "德国第12步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "11",
+      "entryName": "德国第13步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "12",
+      "entryName": "德国第16步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "13",
+      "entryName": "德国第17步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "14",
+      "entryName": "德国第18步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "15",
+      "entryName": "德国第23步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "16",
+      "entryName": "德国第27步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "17",
+      "entryName": "德国第29步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "18",
+      "entryName": "德国第30步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "19",
+      "entryName": "德国第31步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "20",
+      "entryName": "德国第35步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "21",
+      "entryName": "德国第38步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "22",
+      "entryName": "德国第44步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "23",
+      "entryName": "德国第49山地军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "24",
+      "entryName": "德国第50步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "25",
+      "entryName": "德国第51步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "26",
+      "entryName": "德国第53步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "27",
+      "entryName": "德国第54步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "28",
+      "entryName": "德国第59步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "29",
+      "entryName": "德国党卫军第1装甲师",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "30",
+      "entryName": "德国党卫军第2装甲师",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "31",
+      "entryName": "德国第1坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "32",
+      "entryName": "德国第2坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "33",
+      "entryName": "德国第3坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "34",
+      "entryName": "德国第3坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "35",
+      "entryName": "德国第4坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "36",
+      "entryName": "德国第24坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "37",
+      "entryName": "德国第39坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "38",
+      "entryName": "德国第40坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "39",
+      "entryName": "德国第47坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "40",
+      "entryName": "德国第48坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "41",
+      "entryName": "德国第52摩托化步兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "42",
+      "entryName": "德国第56坦克军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "44",
+      "entryName": "罗马尼亚第1装甲骑兵军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军1战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "45",
+      "entryName": "罗马尼亚第3集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "46",
+      "entryName": "罗马尼亚第4集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "47",
+      "entryName": "匈牙利第2集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "48",
+      "entryName": "意大利第8集团军",
+      "groupPath": [
+        "基础规则",
+        "德军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "49",
+      "entryName": "波兰第1集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "50",
+      "entryName": "苏联第1突击集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "51",
+      "entryName": "苏联第2突击集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "53",
+      "entryName": "苏联第3突击集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "55",
+      "entryName": "苏联第4突击集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "57",
+      "entryName": "苏联第5突击集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "52",
+      "entryName": "苏联第3步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "54",
+      "entryName": "苏联第4步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "56",
+      "entryName": "苏联第5步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "58",
+      "entryName": "苏联第6步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "153",
+      "entryName": "苏联第8步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "59",
+      "entryName": "苏联第9步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "60",
+      "entryName": "苏联第10步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "61",
+      "entryName": "苏联第11步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "62",
+      "entryName": "苏联第12步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "63",
+      "entryName": "苏联第13步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "64",
+      "entryName": "苏联第16步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "65",
+      "entryName": "苏联第18步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "66",
+      "entryName": "苏联第19步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "67",
+      "entryName": "苏联第20步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "68",
+      "entryName": "苏联第21步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "69",
+      "entryName": "苏联第22步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "70",
+      "entryName": "苏联第24步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "71",
+      "entryName": "苏联第26步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "72",
+      "entryName": "苏联第27步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "73",
+      "entryName": "苏联第28步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "74",
+      "entryName": "苏联第29步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "75",
+      "entryName": "苏联第30步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "154",
+      "entryName": "苏联第31步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "155",
+      "entryName": "苏联第37步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "156",
+      "entryName": "苏联第38步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "157",
+      "entryName": "苏联第39步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "76",
+      "entryName": "苏联第40步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "77",
+      "entryName": "苏联第42步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "78",
+      "entryName": "苏联第48步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "79",
+      "entryName": "苏联第50步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "80",
+      "entryName": "苏联第51步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "81",
+      "entryName": "苏联第59步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "82",
+      "entryName": "苏联第60步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "84",
+      "entryName": "苏联第61步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "85",
+      "entryName": "苏联第62步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "86",
+      "entryName": "苏联第64步兵集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "87",
+      "entryName": "苏联波罗的海方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "88",
+      "entryName": "苏联草原方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "89",
+      "entryName": "苏联顿河方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "90",
+      "entryName": "苏联克里米亚方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "92",
+      "entryName": "苏联列宁格勒方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "93",
+      "entryName": "苏联南方方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "94",
+      "entryName": "苏联斯大林格勒方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "95",
+      "entryName": "苏联西北方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "96",
+      "entryName": "苏联西部方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "97",
+      "entryName": "苏联西南方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "98",
+      "entryName": "苏联预备方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "99",
+      "entryName": "苏联中央方面军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "101",
+      "entryName": "苏联DO骑兵坦克军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "102",
+      "entryName": "苏联GO骑兵坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "107",
+      "entryName": "苏联PL骑兵坦克军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "106",
+      "entryName": "苏联OS骑兵坦克军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "100",
+      "entryName": "苏联Ba坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "103",
+      "entryName": "苏联KV坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "104",
+      "entryName": "苏联Ms坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "105",
+      "entryName": "苏联Od坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "108",
+      "entryName": "苏联We坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "109",
+      "entryName": "苏联第1近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "150",
+      "entryName": "苏联第2近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "151",
+      "entryName": "苏联第3近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "110",
+      "entryName": "苏联第4近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "112",
+      "entryName": "苏联第5近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "114",
+      "entryName": "苏联第6近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "116",
+      "entryName": "苏联第7近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "117",
+      "entryName": "苏联第8近卫机械化集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "145",
+      "entryName": "苏联第1坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "147",
+      "entryName": "苏联第2坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "148",
+      "entryName": "苏联第3近卫坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "111",
+      "entryName": "苏联第4坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "113",
+      "entryName": "苏联第5近卫坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "115",
+      "entryName": "苏联第6坦克集团军",
+      "groupPath": [
+        "基础规则",
+        "苏军算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "118",
+      "entryName": "苏联顿涅茨克工厂格",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "119",
+      "entryName": "苏联高尔基工厂格",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "120",
+      "entryName": "苏联哈尔科夫工厂格",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "121",
+      "entryName": "苏联莫斯科工厂格",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "122",
+      "entryName": "苏联斯大林格勒工厂格",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "123",
+      "entryName": "苏联斯大林诺工厂格",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "136",
+      "entryName": "苏联朱可夫标记",
+      "groupPath": [
+        "基础规则",
+        "工厂算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "124",
+      "entryName": "德军+10补员点标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "125",
+      "entryName": "德军+0.5补员点数标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "126",
+      "entryName": "苏联控制城市胜利点标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "127",
+      "entryName": "苏联补员点标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "128",
+      "entryName": "德国控制标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "129",
+      "entryName": "德军制海权标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "130",
+      "entryName": "天气标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "131",
+      "entryName": "匈牙利参战标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "132",
+      "entryName": "河流冰冻线标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "133",
+      "entryName": "回合记录标",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "134",
+      "entryName": "苏联工厂生产数值标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "158",
+      "entryName": "控制胜利点城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "159",
+      "entryName": "控制大城市数标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "166",
+      "entryName": "德军占领本土城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "228",
+      "entryName": "苏军控制本土城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "230",
+      "entryName": "德军占领分数城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "232",
+      "entryName": "苏军占领分数城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "234",
+      "entryName": "德军综合占领分数标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "236",
+      "entryName": "苏军综合占领分数城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1186",
+      "entryName": "苏联本土分数城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1204",
+      "entryName": "苏联本土大城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1189",
+      "entryName": "轴心国本土城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1197",
+      "entryName": "轴心国占苏联分数城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1199",
+      "entryName": "苏联占轴心国本土城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1202",
+      "entryName": "轴心国控苏联本土大城市标记",
+      "groupPath": [
+        "基础规则",
+        "标记算子"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "245",
+      "entryName": "德国党卫军第1装甲军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "246",
+      "entryName": "德国党卫军第2装甲军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "244",
+      "entryName": "德国第1坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "德军9战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "243",
+      "entryName": "德国第2坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军10战力",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "247",
+      "entryName": "德国第3坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军9战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "250",
+      "entryName": "德国第4坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "德军9战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "248",
+      "entryName": "德国第3坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "265",
+      "entryName": "德国第24坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "272",
+      "entryName": "德国第39坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "273",
+      "entryName": "德国第40坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "275",
+      "entryName": "德国第47坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "276",
+      "entryName": "德国第48坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "284",
+      "entryName": "德国第56坦克军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "241",
+      "entryName": "德国第2步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军10战力",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "249",
+      "entryName": "德国第4步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军13战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "252",
+      "entryName": "德国第6步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军12战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "256",
+      "entryName": "德国第9步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军11战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "257",
+      "entryName": "德国第11步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军10战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "258",
+      "entryName": "（选规）德国第12步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "261",
+      "entryName": "德国第16步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军11战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "262",
+      "entryName": "德国第17步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军11战力",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "263",
+      "entryName": "德国第18步兵集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军12战力",
+        "德军8战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "286",
+      "entryName": "罗马尼亚第1装甲骑兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "287",
+      "entryName": "罗马尼亚第3集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "288",
+      "entryName": "罗马尼亚第4集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "289",
+      "entryName": "匈牙利第2集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "290",
+      "entryName": "意大利第8集团军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "242",
+      "entryName": "德国第2步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "251",
+      "entryName": "德国第5步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "407",
+      "entryName": "德国第6步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "254",
+      "entryName": "德国第7步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "255",
+      "entryName": "德国第8步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "259",
+      "entryName": "德国第12步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "260",
+      "entryName": "德国第13步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "264",
+      "entryName": "德国第23步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "266",
+      "entryName": "德国第27步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "267",
+      "entryName": "德国第29步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "268",
+      "entryName": "德国第30步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "269",
+      "entryName": "德国第31步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "270",
+      "entryName": "德国第35步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "271",
+      "entryName": "德国第38步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "274",
+      "entryName": "德国第44步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "278",
+      "entryName": "德国第49山地军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "279",
+      "entryName": "德国第50步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "280",
+      "entryName": "德国第51步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "281",
+      "entryName": "德国第52摩托化步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "282",
+      "entryName": "德国第53步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "283",
+      "entryName": "德国第54步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "285",
+      "entryName": "德国第59步兵军",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "德军2战力",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "361",
+      "entryName": "德国第2步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军10战力",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "362",
+      "entryName": "德国第4步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军9战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "363",
+      "entryName": "德国第6步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军8战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "364",
+      "entryName": "德国第9步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "365",
+      "entryName": "德国第11步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "366",
+      "entryName": "德国第12步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "367",
+      "entryName": "德国第16步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "368",
+      "entryName": "德国第17步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "369",
+      "entryName": "德国第18步兵集团军（移动面）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子移动面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军8战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "291",
+      "entryName": "德国第2步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "292",
+      "entryName": "德国第5步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "293",
+      "entryName": "德国第6步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "294",
+      "entryName": "德国第7步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "295",
+      "entryName": "德国第8步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "296",
+      "entryName": "德国第12步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "297",
+      "entryName": "德国第13步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "298",
+      "entryName": "德国第23步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "299",
+      "entryName": "德国第27步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "300",
+      "entryName": "德国第29步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "301",
+      "entryName": "德国第30步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "302",
+      "entryName": "德国第31步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "303",
+      "entryName": "德国第35步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "304",
+      "entryName": "德国第38步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "305",
+      "entryName": "德国第44步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "306",
+      "entryName": "德国第49山地步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "307",
+      "entryName": "德国第50步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "308",
+      "entryName": "德国第51步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "309",
+      "entryName": "德国第52摩托化步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "310",
+      "entryName": "德国第53步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "311",
+      "entryName": "德国第54步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "312",
+      "entryName": "德国第59步兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "313",
+      "entryName": "罗马尼亚第1装甲骑兵军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "314",
+      "entryName": "罗马尼亚第3步兵集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "405",
+      "entryName": "罗马尼亚第4集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "315",
+      "entryName": "匈牙利第2集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军8战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "316",
+      "entryName": "意大利第8集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [
+        "单位",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "317",
+      "entryName": "德国步兵阵地状态标记",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "318",
+      "entryName": "德国坦克阵地状态标记",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子阵地面"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "319",
+      "entryName": "德国党卫军第1装甲军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "320",
+      "entryName": "德国党卫军第2装甲军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "321",
+      "entryName": "德国第1坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "322",
+      "entryName": "德国第2坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军10战力",
+        "德军7战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "323",
+      "entryName": "德国第3坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "324",
+      "entryName": "德国第3坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "325",
+      "entryName": "德国第4坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军6战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "326",
+      "entryName": "德国第24坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "327",
+      "entryName": "德国第39坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "328",
+      "entryName": "德国第40坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "329",
+      "entryName": "德国第47坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "330",
+      "entryName": "德国第48坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "331",
+      "entryName": "德国第56坦克军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "德军算子",
+        "算子疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "德军4战力",
+        "德军5战力",
+        "进阶规则轴心国单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "487",
+      "entryName": "波兰人民军第1集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "532",
+      "entryName": "罗马尼亚人民军第1集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "534",
+      "entryName": "苏联DO骑兵坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "535",
+      "entryName": "苏联GO骑兵坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "540",
+      "entryName": "苏联PL骑兵装甲集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "539",
+      "entryName": "苏联OS骑兵装甲集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "533",
+      "entryName": "苏联BA坦克集群",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "536",
+      "entryName": "苏联KV坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "537",
+      "entryName": "苏联MS坦克集群",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "538",
+      "entryName": "苏联Od坦克集群",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "541",
+      "entryName": "苏联WE坦克集群",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "542",
+      "entryName": "苏联波罗的海方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "543",
+      "entryName": "苏联草原方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "599",
+      "entryName": "苏联顿河方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "600",
+      "entryName": "苏联克里米亚方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "601",
+      "entryName": "苏联列宁格勒方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "603",
+      "entryName": "苏联斯大林格勒方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "605",
+      "entryName": "苏联西方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "604",
+      "entryName": "苏联西北方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "606",
+      "entryName": "苏联西南方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "602",
+      "entryName": "苏联南方方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "608",
+      "entryName": "苏联中央方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "607",
+      "entryName": "苏联预备方面军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "545",
+      "entryName": "苏联第1坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "548",
+      "entryName": "苏联第2坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "552",
+      "entryName": "苏联第3近卫坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "556",
+      "entryName": "苏联第4坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "560",
+      "entryName": "苏联第5近卫坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "563",
+      "entryName": "苏联第6坦克集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "544",
+      "entryName": "苏联第1近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "547",
+      "entryName": "苏联第2近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "551",
+      "entryName": "苏联第3近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "555",
+      "entryName": "苏联第4近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "559",
+      "entryName": "苏联第5近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "565",
+      "entryName": "苏联第6近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "564",
+      "entryName": "苏联第7近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "567",
+      "entryName": "苏联第8近卫机械化军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "546",
+      "entryName": "苏联第1突击集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "549",
+      "entryName": "苏联第2突击集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "553",
+      "entryName": "苏联第3突击集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "557",
+      "entryName": "苏联第4突击集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "561",
+      "entryName": "苏联第5突击集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "550",
+      "entryName": "苏联第3集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "554",
+      "entryName": "苏联第4集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "558",
+      "entryName": "苏联第5集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "562",
+      "entryName": "苏联第6集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "566",
+      "entryName": "苏联第8集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "568",
+      "entryName": "苏联第9集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "569",
+      "entryName": "苏联第10集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "570",
+      "entryName": "苏联第11集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "571",
+      "entryName": "苏联第12集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "572",
+      "entryName": "苏联第13集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "573",
+      "entryName": "苏联第16集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "574",
+      "entryName": "苏联第18集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "575",
+      "entryName": "苏联第19集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "576",
+      "entryName": "苏联第20集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "577",
+      "entryName": "苏联第21集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "578",
+      "entryName": "苏联第22集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "579",
+      "entryName": "苏联第24集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "580",
+      "entryName": "苏联第26集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "581",
+      "entryName": "苏联第27集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "582",
+      "entryName": "苏联第28集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "583",
+      "entryName": "苏联第29集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "584",
+      "entryName": "苏联第30集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "585",
+      "entryName": "苏联第31集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "586",
+      "entryName": "苏联第37集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "587",
+      "entryName": "苏联第38集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "588",
+      "entryName": "苏联第39集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "589",
+      "entryName": "苏联第40集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "590",
+      "entryName": "苏联第42集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "591",
+      "entryName": "苏联第48集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "592",
+      "entryName": "苏联第50集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "593",
+      "entryName": "苏联第51集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "594",
+      "entryName": "苏联第59集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "595",
+      "entryName": "苏联第60集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "596",
+      "entryName": "苏联第61集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "597",
+      "entryName": "苏联第62集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "598",
+      "entryName": "苏联第64集团军",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "常规算子"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "610",
+      "entryName": "苏联波罗的海方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "611",
+      "entryName": "苏联草原方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "612",
+      "entryName": "苏联顿河方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "613",
+      "entryName": "苏联克里米亚方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "614",
+      "entryName": "苏联列宁格勒方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "615",
+      "entryName": "苏联南方方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "616",
+      "entryName": "苏联斯大林格勒方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "617",
+      "entryName": "苏联西北方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "618",
+      "entryName": "苏联西方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "619",
+      "entryName": "苏联西南方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "620",
+      "entryName": "苏联预备方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "621",
+      "entryName": "苏联中央方面军（移动状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "移动状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军12战力",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "628",
+      "entryName": "苏联BA坦克集群（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "629",
+      "entryName": "苏联Kv坦克集群（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "630",
+      "entryName": "苏联MS坦克集群（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "631",
+      "entryName": "苏联Od坦克集群（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "632",
+      "entryName": "苏联WE坦克集群（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "633",
+      "entryName": "苏联第1坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "634",
+      "entryName": "苏联第2坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "635",
+      "entryName": "苏联第3近卫坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "636",
+      "entryName": "苏联第4坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "637",
+      "entryName": "苏联第5近卫坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "638",
+      "entryName": "苏联第6坦克集团军（疲劳状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "疲劳状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "746",
+      "entryName": "波兰第1集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "747",
+      "entryName": "罗马尼亚人民军第1集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "800",
+      "entryName": "苏联DO装甲骑兵集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "748",
+      "entryName": "苏联GO装甲骑兵集群（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "749",
+      "entryName": "苏联OS装甲骑兵集群（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "750",
+      "entryName": "苏联PL装甲骑兵集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "751",
+      "entryName": "苏联第1近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "753",
+      "entryName": "苏联第2近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "756",
+      "entryName": "苏联第3近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "759",
+      "entryName": "苏联第4近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "762",
+      "entryName": "苏联第5近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "765",
+      "entryName": "苏联第6近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "766",
+      "entryName": "苏联第7近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "768",
+      "entryName": "苏联第8近卫坦克集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "752",
+      "entryName": "苏联第1突击集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "754",
+      "entryName": "苏联第2突击集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "757",
+      "entryName": "苏联第3突击集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "760",
+      "entryName": "苏联第4突击集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "763",
+      "entryName": "苏联第5突击集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "755",
+      "entryName": "苏联第3集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "758",
+      "entryName": "苏联第4集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "761",
+      "entryName": "苏联第5集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "764",
+      "entryName": "苏联第6集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "767",
+      "entryName": "苏联第8集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "769",
+      "entryName": "苏联第9集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "770",
+      "entryName": "苏联第10集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "771",
+      "entryName": "苏联第11集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "772",
+      "entryName": "苏联第12集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "773",
+      "entryName": "苏联第13集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "774",
+      "entryName": "苏联第16集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "775",
+      "entryName": "苏联第18集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "776",
+      "entryName": "苏联第19集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "777",
+      "entryName": "苏联第20集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "778",
+      "entryName": "苏联第21集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "779",
+      "entryName": "苏联第22集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "780",
+      "entryName": "苏联第24集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "781",
+      "entryName": "苏联第26集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "782",
+      "entryName": "苏联第27集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "783",
+      "entryName": "苏联第28集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "784",
+      "entryName": "苏联第29集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "785",
+      "entryName": "苏联第30集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "786",
+      "entryName": "苏联第31集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "787",
+      "entryName": "苏联第37集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "788",
+      "entryName": "苏联第38集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "789",
+      "entryName": "苏联第39集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "790",
+      "entryName": "苏联第40集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "791",
+      "entryName": "苏联第42集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军9战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "792",
+      "entryName": "苏联第48集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军4战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "793",
+      "entryName": "苏联第50集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军5战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "794",
+      "entryName": "苏联第51集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "795",
+      "entryName": "苏联第59集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "796",
+      "entryName": "苏联第60集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军7战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "797",
+      "entryName": "苏联第61集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "798",
+      "entryName": "苏联第62集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军8战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "799",
+      "entryName": "苏联第64集团军（阵地状态）",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "阵地状态"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军6战力",
+        "进阶规则苏军单位"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1109",
+      "entryName": "彼得洛夫斯克工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1111",
+      "entryName": "高尔基工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1112",
+      "entryName": "哈尔科夫工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1113",
+      "entryName": "列宁格勒工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1114",
+      "entryName": "莫斯科工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1115",
+      "entryName": "斯大林格勒工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1116",
+      "entryName": "斯大林诺工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1117",
+      "entryName": "图拉工厂格",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "工厂单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1118",
+      "entryName": "基辅卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1119",
+      "entryName": "莫斯科卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1120",
+      "entryName": "塞瓦斯托波尔卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军3战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1121",
+      "entryName": "斯大林格勒卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1134",
+      "entryName": "格罗兹尼卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1135",
+      "entryName": "列宁格勒卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军2战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1136",
+      "entryName": "罗斯托夫卫戍部队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "苏军1战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1139",
+      "entryName": "柏林守备队",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "工厂标记"
+      ],
+      "prototypes": [
+        "单位",
+        "德军3战力"
+      ],
+      "layerImages": []
+    },
+    {
+      "gpid": "1176",
+      "entryName": "德国坦克阵地状态标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "450",
+      "entryName": "德国步兵阵地状态标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "459",
+      "entryName": "德国坦克阵地状态标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "838",
+      "entryName": "德国重炮支援标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "801",
+      "entryName": "苏联阵地状态标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "802",
+      "entryName": "苏联装甲单位阵地状态",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "839",
+      "entryName": "苏联重炮支援标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "860",
+      "entryName": "修整标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "840",
+      "entryName": "苏联第1突击集团军炮兵标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "845",
+      "entryName": "苏联第2突击集团军炮兵标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "846",
+      "entryName": "苏联第3突击集团军炮兵标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "847",
+      "entryName": "苏联第4突击集团军炮兵标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "848",
+      "entryName": "苏联第5突击集团军炮兵标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1088",
+      "entryName": "莫德尔将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1089",
+      "entryName": "德国古德里安将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1091",
+      "entryName": "克鲁格将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1092",
+      "entryName": "曼施坦因将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1093",
+      "entryName": "华西列夫斯基将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1094",
+      "entryName": "罗科索夫斯基将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1095",
+      "entryName": "科涅夫将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1096",
+      "entryName": "苏联铁木辛哥将领标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1097",
+      "entryName": "苏联朱可夫将领签",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1137",
+      "entryName": "德国重装甲营标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1138",
+      "entryName": "苏联火箭炮标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    },
+    {
+      "gpid": "1143",
+      "entryName": "游击队标记",
+      "groupPath": [
+        "进阶规则",
+        "苏军算子",
+        "标记"
+      ],
+      "prototypes": [],
+      "layerImages": []
+    }
+  ],
+  "count": 454
+}

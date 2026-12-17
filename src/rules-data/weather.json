@@ -1,0 +1,44 @@
+{
+  "id": "weather",
+  "meta": {
+    "source": "official-vmod",
+    "sourceRef": "vmod_extract/images_split/回合记录表_r1c1~r1c3 底部「天气判定表」直读（M0 复核销⚠）",
+    "notes": "月度天气状态机，2026-12-17 按回合记录表天气判定流程图逐箭头转录（原 ⚠ 全部坐实为 official）。冬季双路径：11月天气决定整冬——11月降雪=早冬路径（12,1,2月降雪、3月雨天）；11月晴朗=晚冬路径（12,1,2月降雪、3月降雪）。3月掷骰定4月（1,2,3晴朗/4,5,6雨天），4月直转定5月（晴朗→雨天/雨天→晴朗）。战果代码与 CRT 覆盖：雨天/降雪回合轴心国用表B。"
+  },
+  "fixedMonths": {
+    "clear": ["06", "07", "08", "09"],
+    "snow": ["12", "01", "02"]
+  },
+  "variableMonths": ["03", "04", "05", "10", "11"],
+  "transitions": [
+    { "month": "09", "fromWeather": "clear", "rolls": { "1": "clear", "2": "clear", "3": "rain", "4": "rain", "5": "rain", "6": "rain" }, "toMonth": "10", "confidence": "official" },
+    { "month": "10", "fromWeather": "clear", "rolls": null, "to": "snow", "toMonth": "11", "confidence": "official" },
+    { "month": "10", "fromWeather": "rain", "rolls": null, "to": "clear", "toMonth": "11", "confidence": "official" },
+    { "month": "11", "fromWeather": "snow", "rolls": null, "to": "rain", "toMonth": "03", "confidence": "official", "note": "早冬路径：12,1,2月降雪（固定），3月雨天" },
+    { "month": "11", "fromWeather": "clear", "rolls": null, "to": "snow", "toMonth": "03", "confidence": "official", "note": "晚冬路径：12,1,2月降雪（固定），3月降雪" },
+    { "month": "03", "fromWeather": "rain", "rolls": { "1": "clear", "2": "clear", "3": "clear", "4": "rain", "5": "rain", "6": "rain" }, "toMonth": "04", "confidence": "official" },
+    { "month": "03", "fromWeather": "snow", "rolls": { "1": "clear", "2": "clear", "3": "clear", "4": "rain", "5": "rain", "6": "rain" }, "toMonth": "04", "confidence": "official" },
+    { "month": "04", "fromWeather": "clear", "rolls": null, "to": "rain", "toMonth": "05", "confidence": "official" },
+    { "month": "04", "fromWeather": "rain", "rolls": null, "to": "clear", "toMonth": "05", "confidence": "official" }
+  ],
+  "gaps": [],
+  "effects": {
+    "movementHalved": ["rain", "snow"],
+    "rounding": {
+      "rain": { "soviet": "up", "axis": "down" },
+      "snow": { "soviet": "up", "axis": "down" }
+    },
+    "movementCap": { "weather": ["rain", "snow"], "cap": 3, "includesStrategicMove": true },
+    "crtOverride": { "weather": ["rain", "snow"], "useTable": "B" },
+    "exceptions": [
+      { "id": "first-winter-crt", "text": "第一个冬天（1941年末至1942年初连续降雪回合）的降雪回合，苏军执行攻击/突破用表A，但攻击位于大城市/小城市/城镇的轴心国单位时用表B。", "confidence": "official-vmod" },
+      { "id": "first-winter-soviet-assault-move", "text": "第一个冬天苏联突击集团军移动不受降雪减半影响。", "confidence": "official-vmod" },
+      { "id": "first-winter-armor-advance", "text": "第一个冬天轴心国装甲单位无法执行2格战后推进。", "confidence": "official-vmod" },
+      { "id": "swamp-lake-freeze", "text": "降雪回合所有沼泽/全湖泊格全部封冻，视为平地。", "confidence": "official-vmod" },
+      { "id": "river-freeze-ne", "text": "河流封冻线东北侧的河流格边封冻，视为平地。", "confidence": "official-vmod" },
+      { "id": "thaw", "text": "化雪=冬天降雪回合后遇到的第一个非降雪回合；化雪时湖泊格单位要全力向陆地移动、湖泊格边视为河流格边、不可进入新的湖泊格边。", "confidence": "official-vmod" },
+      { "id": "rain-armor-advance", "text": "雨天回合装甲/坦克单位无法执行第2格战后推进。", "confidence": "official-vmod" },
+      { "id": "assault-column-shift", "text": "进阶：雨天/降雪结算【强袭】时战力比左移1列。", "confidence": "official-vmod" }
+    ]
+  }
+}
