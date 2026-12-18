@@ -13,12 +13,14 @@ import { renderAll, fitCamera, pickHex, type Camera, type RenderSelection } from
 import { formatLog } from '../ui/log-format.js';
 import { toSave, fromSave, serializeSave, parseSave, saveToSlot, loadFromSlot, type SaveDocument } from '../ui/persist.js';
 import { findPath } from '../ui/pathfind.js';
+import { NetClient, type NetStatus } from '../net/client.js';
 
 const data = loadRulesDataForBrowser();
 const DATA_VERSION = dataVersionHash(data);
 
 let session: GameSession | null = null;
 let controller: UIController | null = null;
+let net: NetClient | null = null;
 let cam: Camera = { x: 0, y: 0, scale: 1 };
 let hoverPath: string[] | null = null;
 let renderedEventCount = 0;
@@ -30,6 +32,7 @@ app.innerHTML = `
     <select id="scenario"></select>
     <label>种子 <input id="seed" value="19410622" size="10" /></label>
     <button id="new">新对局</button>
+    <button id="net">联机</button>
     <span class="spacer"></span>
     <button id="save-file">存档↓</button>
     <button id="load-file">读档↑</button>
@@ -84,6 +87,27 @@ app.innerHTML = `
       </div>
     </div>
   </div>
+  <div class="overlay" id="net-overlay" style="display:none">
+    <div class="card net-card">
+      <h2>联机对战</h2>
+      <div class="kv"><span class="k">服务器</span><span class="v"><input id="net-url" value="ws://localhost:8787" size="26" /></span></div>
+      <div class="row">
+        <label>执手 <select id="net-side"><option value="axis">德军</option><option value="soviet">苏军</option></select></label>
+        <button id="net-create" class="primary">创建房间（用当前对局）</button>
+      </div>
+      <div class="row">
+        <input id="net-code" placeholder="房间码" size="8" maxlength="4" style="text-transform:uppercase" />
+        <label><input type="checkbox" id="net-spectate" /> 观战</label>
+        <button id="net-join">加入房间</button>
+      </div>
+      <div class="net-status" id="net-status">未连接</div>
+      <div class="kv"><span class="k">说明</span><span class="v">房主创建后把房间码告诉对方；对方在同一服务器上加入。断线自动重连追平。</span></div>
+      <div class="row" style="margin-top:8px">
+        <button id="net-leave">退出房间</button>
+        <button id="net-close-panel">关闭</button>
+      </div>
+    </div>
+  </div>
 `;
 
 const canvas = document.getElementById('map') as HTMLCanvasElement;
@@ -126,6 +150,114 @@ function escapeHtml(s: string): string {
 window.addEventListener('error', (e) => showErrorOverlay('前端异常已捕获', e.message + '\n' + (e.error?.stack ?? '')));
 window.addEventListener('unhandledrejection', (e) => showErrorOverlay('未处理的 Promise 异常', String(e.reason)));
 
+/* ------------------------------ 联机（M3/FR-12） ------------------------------ */
+
+const netOverlay = document.getElementById('net-overlay')!;
+const netUrlInput = document.getElementById('net-url') as HTMLInputElement;
+const netSideSel = document.getElementById('net-side') as HTMLSelectElement;
+const netCodeInput = document.getElementById('net-code') as HTMLInputElement;
+const netSpectateCb = document.getElementById('net-spectate') as HTMLInputElement;
+const netStatusEl = document.getElementById('net-status')!;
+
+const STATUS_LABELS: Record<NetStatus, string> = {
+  idle: '未连接',
+  connecting: '连接中…',
+  'waiting-peer': '等待对方加入',
+  connected: '已连接',
+  reconnecting: '重连中…',
+  desync: '状态分叉 → 重同步',
+  error: '错误',
+  closed: '已断开',
+};
+
+function refreshNetPanel(): void {
+  netStatusEl.textContent = net ? `${STATUS_LABELS[net.status]} · ${net.statusDetail}` : '未连接';
+  document.getElementById('net')!.textContent = net?.roomCode ? `联机 ${net.roomCode}` : '联机';
+}
+
+function normalizeUrl(u: string): string {
+  const v = u.trim();
+  return v.startsWith('ws://') || v.startsWith('wss://') ? v : `ws://${v}`;
+}
+
+function ensureNet(): NetClient {
+  if (!net) {
+    net = new NetClient(data, {
+      dataVersion: DATA_VERSION,
+      serverUrl: normalizeUrl(netUrlInput.value),
+      onStatus: () => {
+        refreshNetPanel();
+        updatePanels();
+      },
+      onRefresh: () => refresh(),
+      onMessage: (m) => pushMessages([m]),
+      onRebuilt: () => {
+        // 加入/重连追平/快照重同步：会话被替换 → 重绑壳层与战报
+        if (net?.session && net?.controller) {
+          session = net.session;
+          controller = net.controller;
+          renderedEventCount = 0;
+          logEl.innerHTML = '';
+          hoverPath = null;
+        }
+      },
+    });
+  }
+  net.serverUrl = normalizeUrl(netUrlInput.value);
+  return net;
+}
+
+document.getElementById('net')!.onclick = () => {
+  refreshNetPanel();
+  netOverlay.style.display = netOverlay.style.display === 'none' ? 'flex' : 'none';
+};
+document.getElementById('net-close-panel')!.onclick = () => {
+  netOverlay.style.display = 'none';
+};
+document.getElementById('net-create')!.onclick = () => {
+  if (!session || !controller) newGame();
+  if (!session || !controller) return;
+  if (session.commands.length > 0) {
+    pushMessages([{ kind: 'warn', text: '当前对局已有操作记录，对方加入将缺失历史命令——请先开新对局再创建房间' }]);
+    return;
+  }
+  const n = ensureNet();
+  void n.host(session, controller, netSideSel.value as 'axis' | 'soviet').catch(() => {
+    pushMessages([{ kind: 'error', text: `建房失败：${n.lastError ?? '无法连接服务器'}` }]);
+  });
+  refreshNetPanel();
+};
+document.getElementById('net-join')!.onclick = () => {
+  const code = netCodeInput.value.trim().toUpperCase();
+  if (!code) {
+    pushMessages([{ kind: 'warn', text: '请输入房间码' }]);
+    return;
+  }
+  const n = ensureNet();
+  void n.join(code, netSpectateCb.checked).catch(() => {
+    pushMessages([{ kind: 'error', text: `加入失败：${n.lastError ?? '无法连接服务器'}` }]);
+  });
+  refreshNetPanel();
+};
+document.getElementById('net-leave')!.onclick = () => {
+  if (net) {
+    net.leave();
+    net = null;
+  }
+  refreshNetPanel();
+  updatePanels();
+  render();
+  pushMessages([{ kind: 'info', text: '已退出房间，回到本地热座（当前局面保留）' }]);
+};
+
+/** 联机权限门：非己方轮（含观战）拒绝操作入口 */
+function netGate(): { kind: string; text: string }[] | null {
+  if (net && net.role && !net.isMyTurn()) {
+    return [{ kind: 'warn', text: net.role === 'spectator' ? '观战模式只读' : '联机：等待对方行动…' }];
+  }
+  return null;
+}
+
 function logUnitName(id: string): string {
   const u = session?.state.units[id];
   return u ? u.name : id;
@@ -159,10 +291,15 @@ function updatePanels(): void {
   if (!session || !controller) return;
   const st = session.state;
   banner.className = `banner ${st.activeSide}`;
-  banner.innerHTML = `${controller.phaseLabel()}<div class="phase">天气：${weatherName(st.weather)} · SP 轴 ${st.sp.axis}/苏 ${st.sp.soviet} · VP 轴 ${st.vp.axis}/苏 ${st.vp.soviet}</div>`;
+  const netLine =
+    net?.roomCode && net.role
+      ? `<div class="phase">${net.role === 'spectator' ? '观战中' : net.mySide === 'axis' ? '你执德军' : '你执苏军'} · 房间 ${net.roomCode} · ${STATUS_LABELS[net.status]}</div>`
+      : '';
+  banner.innerHTML = `${controller.phaseLabel()}<div class="phase">天气：${weatherName(st.weather)} · SP 轴 ${st.sp.axis}/苏 ${st.sp.soviet} · VP 轴 ${st.vp.axis}/苏 ${st.vp.soviet}</div>${netLine}`;
   btnStrategic.disabled = st.phase !== 'movement';
   btnDisband.disabled = st.phase !== 'supply' && st.phase !== 'movement';
   btnResolve.disabled = st.phase !== 'combat';
+  btnDebugExempt.disabled = !!net?.roomCode; // 联机禁用本地调试作弊（会破坏对局公平）
   combatActions.style.display = st.phase === 'combat' ? 'flex' : 'flex';
 
   // 选中单位
@@ -314,6 +451,10 @@ function refresh(messages?: { kind: string; text: string }[]): void {
 }
 
 function newGame(): void {
+  if (net?.roomCode) {
+    pushMessages([{ kind: 'warn', text: '联机中：请先退出房间再开新对局' }]);
+    return;
+  }
   const scenarioId = scenarioSel.value;
   const seed = Number(seedInput.value) || 19410622;
   session = new GameSession(data, scenarioId, { seed });
@@ -370,6 +511,11 @@ window.addEventListener('mouseup', (e) => {
   if (!dragging) return;
   dragging = false;
   if (!moved && e.button === 0 && controller && session) {
+    const gate = netGate();
+    if (gate) {
+      pushMessages(gate);
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     const hex = pickHex(cam, e.clientX - rect.left, e.clientY - rect.top, data.map);
     if (hex) {
@@ -398,7 +544,9 @@ window.addEventListener('keydown', (e) => {
     refresh();
   }
   if (e.key === 'Enter' && controller) {
-    refresh(controller.endPhase());
+    const gate = netGate();
+    if (gate) pushMessages(gate);
+    else refresh(controller.endPhase());
   }
 });
 window.addEventListener('resize', () => render());
@@ -411,20 +559,33 @@ function findPathSafe(unitId: string, dest: string): { path: string[]; cost: num
 }
 
 /* 侧栏按钮 */
+const btnDebugExempt = document.getElementById('btn-debug-exempt') as HTMLButtonElement;
 document.getElementById('new')!.onclick = newGame;
 document.getElementById('end-phase')!.onclick = () => {
-  if (controller) refresh(controller.endPhase());
+  if (!controller) return;
+  const gate = netGate();
+  if (gate) pushMessages(gate);
+  else refresh(controller.endPhase());
 };
 btnStrategic.onclick = () => {
-  if (controller) refresh(controller.toggleStrategic());
+  if (!controller) return;
+  const gate = netGate();
+  if (gate) pushMessages(gate);
+  else refresh(controller.toggleStrategic());
 };
 btnDisband.onclick = () => {
-  if (controller) refresh(controller.disbandSelected());
+  if (!controller) return;
+  const gate = netGate();
+  if (gate) pushMessages(gate);
+  else refresh(controller.disbandSelected());
 };
 btnResolve.onclick = () => {
-  if (controller) refresh(controller.resolveAll());
+  if (!controller) return;
+  const gate = netGate();
+  if (gate) pushMessages(gate);
+  else refresh(controller.resolveAll());
 };
-document.getElementById('btn-debug-exempt')!.onclick = () => {
+btnDebugExempt.onclick = () => {
   if (controller) refresh(controller.debugExemptAll());
 };
 document.getElementById('toggle-debug')!.onclick = () => {
@@ -485,6 +646,10 @@ for (const b of Array.from(document.querySelectorAll('.slot-load'))) {
 }
 
 function loadSaveDoc(doc: SaveDocument): void {
+  if (net?.roomCode) {
+    pushMessages([{ kind: 'warn', text: '联机中：不支持本地读档替换会话（会破坏同步）' }]);
+    return;
+  }
   if (doc.dataVersion !== DATA_VERSION) {
     pushMessages([{ kind: 'warn', text: `存档数据版本 ${doc.dataVersion} ≠ 当前 ${DATA_VERSION}（尝试重放）` }]);
   }

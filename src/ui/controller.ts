@@ -52,6 +52,12 @@ export class UIController {
   attackerHex: string | null = null;
   /** 战斗向导：试算守格 */
   wizardDefHex: string | null = null;
+  /**
+   * 命令出口钩子（M3 联机）：设置后全部命令经它发出（如 NetClient 转发服务器），
+   * 不本地直应用——lockstep 中继下按服务器 seq 回显统一应用。
+   * 返回 ok=true 表示「已受理发送」（结果经网络回显）。
+   */
+  commandSink: ((cmd: Parameters<GameSession['apply']>[0]) => { messages: UIMessage[]; ok: boolean }) | null = null;
 
   constructor(public session: GameSession) {}
 
@@ -96,6 +102,7 @@ export class UIController {
   }
 
   private apply(cmd: Parameters<GameSession['apply']>[0]): { messages: UIMessage[]; ok: boolean } {
+    if (this.commandSink) return this.commandSink(cmd);
     const { events, illegal } = this.session.apply(cmd);
     return { messages: eventsToMessages(events), ok: illegal === null };
   }
@@ -259,6 +266,14 @@ export class UIController {
   /** 战斗阶段：结算全部待结算战斗 */
   resolveAll(): UIMessage[] {
     if (this.state.phase !== 'combat') return [this.msg('warn', '非战斗阶段')];
+    // 联机（sink）模式：状态经回显推进，本地循环会空转——发一条，
+    // NetClient 回显后自动续发直至结算完
+    if (this.commandSink) {
+      if (this.state.pendingCombats.length === 0) return [this.msg('info', '无待结算战斗')];
+      const id = this.state.pendingCombats[0]!.id;
+      const { messages } = this.apply({ type: 'RESOLVE_COMBAT', combatId: id });
+      return [...messages, this.msg('info', '结算命令已发送，结果经网络回显…')];
+    }
     const messages: UIMessage[] = [];
     while (this.state.pendingCombats.length > 0) {
       const id = this.state.pendingCombats[0]!.id;

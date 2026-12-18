@@ -159,3 +159,18 @@
 }
 .oblig { font-size: 12px; color: #c53030; }
 .oblig.ok { color: var(--ok); }
+
+/* ------------------------------ 联机面板（M3） ------------------------------ */
+.net-card { min-width: 340px; max-width: 440px; }
+.net-card .row { margin-top: 8px; align-items: center; }
+.net-card input { font: inherit; padding: 2px 6px; }
+.net-status {
+  margin-top: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: rgba(20, 60, 107, 0.08);
+  color: var(--accent);
+  word-break: break-all;
+}
+.banner .phase { font-size: 11px; opacity: 0.92; }
