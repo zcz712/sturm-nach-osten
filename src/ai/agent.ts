@@ -129,9 +129,9 @@ function loneDefenderRelief(
 function attackOddsThresholds(cfg: AIConfig): { field: number; city: number } {
   if (cfg.difficulty === 'random' || cfg.difficulty === 'rule-only') return { field: 0, city: 0 };
   if (cfg.side === 'axis') {
-    return cfg.difficulty === 1
-      ? { field: 4.5, city: 3.5 }
-      : { field: 4, city: 3 }; // 难度二/三同经济阈值：难度表达决策力（前瞻/闪击/战略），不表达莽撞
+    // 三档同经济阈值：CRT 3:1 列期望≈0 且带 1/6 全灭（2X）风险——白打局平局与
+    // 2X 送 AL 的批量实测根源；难度表达决策力（前瞻/闪击/战略），不表达莽撞
+    return { field: 4.5, city: 3.5 };
   }
   return cfg.difficulty === 1
     ? { field: 5, city: 4 }

@@ -206,6 +206,37 @@ export function evaluateState(data: RulesData, state: GameState, side: Side, sty
     if (u.markers.includes('scattered')) s -= 0.8;
     if (u.markers.includes('out-of-supply')) s -= 1.5;
     if (u.markers.includes('blitzed')) s -= 1.0;
+    // 孤军惩罚（全局层，供 L2 推演感知被歼风险——1 层前瞻看不到敌方回应）：
+    // 单位在敌 ZOC 内且 2 格友军战斗战力明显低于其相邻敌军防御合计
+    if (u.hex && (cache ? cache.zocHexes.has(u.hex) : R.inEnemyZoc(state, data, u.hex, u.side))) {
+      const up2 = parseHex(u.hex);
+      if (up2) {
+        const seen = new Set<string>([u.hex!]);
+        const ring1 = hexNeighbors(up2.col, up2.row);
+        for (const dir of Object.keys(ring1) as EdgeSide[]) {
+          const h = formatHex(ring1[dir]!.col, ring1[dir]!.row);
+          seen.add(h);
+          const r2 = hexNeighbors(ring1[dir]!.col, ring1[dir]!.row);
+          for (const d2 of Object.keys(r2) as EdgeSide[]) seen.add(formatHex(r2[d2]!.col, r2[d2]!.row));
+        }
+        let near = 0;
+        for (const h of seen) {
+          for (const x of cache ? (cache.byHex.get(h) ?? []) : []) {
+            if (x.side === side && !x.marker && x.combat !== null) near += x.combat ?? 0;
+          }
+        }
+        if (!cache) {
+          near = Object.values(state.units)
+            .filter((x) => x.alive && x.hex && x.side === side && !x.marker && x.combat !== null && hexDistance(x.hex, u.hex!) <= 2)
+            .reduce((sum, x) => sum + (x.combat ?? 0), 0);
+        }
+        let defSum2 = 0;
+        for (const dir of Object.keys(ring1) as EdgeSide[]) {
+          defSum2 += defenseStrengthAt(data, state, formatHex(ring1[dir]!.col, ring1[dir]!.row), enemy, cache);
+        }
+        if (near * 1.25 < defSum2) s -= 1.0;
+      }
+    }
   }
   // 敌军压境惩罚（己方城市 3 格内的敌方战力）
   for (const o of objectiveCities(data, state, side, cache)) {
