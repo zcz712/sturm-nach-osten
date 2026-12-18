@@ -97,7 +97,7 @@ export type GameEvent =
   | { type: 'unit-moved'; unitId: string; from: string; to: string; costMp: number }
   | { type: 'strategic-declared'; unitId: string }
   | { type: 'combat-declared'; combatId: string; attackerHex: string; defenderHex: string }
-  | { type: 'combat-resolved'; combatId: string; die: number; odds: string; result: string }
+  | { type: 'combat-resolved'; combatId: string; die?: number; odds: string; result: string }
   | { type: 'unit-eliminated'; unitId: string; hex: string }
   | { type: 'unit-scattered'; unitId: string; hex: string }
   | { type: 'unit-retreated'; unitId: string; from: string; to: string }

@@ -105,27 +105,6 @@ function movableUnits(state: GameState, side: Side): UnitInstance[] {
  *   field = 结算野战攻击所需比值；city = 结算对城市守军攻击所需比值。
  * 宣言仍全覆盖（义务），结算只打达阈值的好仗——未结算 pc 由 END_PHASE 清空。
  */
-/**
- * 孤立守军豁免：守格敌军 2 格内无任何友军（渗入腹地的游荡单位）→ 宣言阈值放宽 1.5。
- * 围歼孤立乱兵收益高（其每回合翻 VP 城是批量实测主要败因），值得冒险打低比值。
- */
-function loneDefenderRelief(
-  state: GameState,
-  defHex: string,
-  attacker: Side,
-  cache?: EvalCache,
-): number {
-  const defender: Side = attacker === 'axis' ? 'soviet' : 'axis';
-  const unitsAt = cache?.byHex.get(defHex) ?? Object.values(state.units).filter((x) => x.alive && x.hex === defHex);
-  if (!unitsAt.some((x) => x.side === defender && !x.marker && x.combat !== null)) return 0;
-  const list =
-    cache?.enemyHexList ??
-    Object.values(state.units)
-      .filter((x) => x.alive && x.hex && x.side === defender && !x.marker)
-      .map((x) => x.hex!);
-  return list.some((h) => h !== defHex && hexDistance(h, defHex) <= 2) ? 0 : 1.5;
-}
-
 function attackOddsThresholds(cfg: AIConfig): { field: number; city: number } {
   if (cfg.difficulty === 'random' || cfg.difficulty === 'rule-only') return { field: 0, city: 0 };
   if (cfg.side === 'axis') {
@@ -478,12 +457,7 @@ export class AIAgent {
         oddsOf(this.env.data, st, hex, e, side, this.env.cache ?? undefined);
       const aggressive =
         this.cfg.difficulty !== 'rule-only' &&
-        enemies.some(
-          (e) =>
-            bestOddsFor(e) >=
-            (this.env.data.map.hexes[e]?.city ? th.city : th.field) -
-              loneDefenderRelief(st, e, side, this.env.cache ?? undefined),
-        );
+        enemies.some((e) => bestOddsFor(e) >= (this.env.data.map.hexes[e]?.city ? th.city : th.field));
       const forced = anyMoved || this.cfg.difficulty === 'random' || this.cfg.difficulty === 'rule-only';
       if (aggressive || forced) {
         // 义务：攻击相邻全部敌军（同一守格不重复宣言）

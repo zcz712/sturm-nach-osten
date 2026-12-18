@@ -252,28 +252,21 @@ export function isMountainInfantry(u: UnitInstance): boolean {
   return u.name.includes('山地');
 }
 
-/** 防御战力（山地：步兵+1、山地步兵×2，official terrain 表 combat 栏） */
-export function defenseStrength(data: RulesData, u: UnitInstance): number {
-  let c = u.combat ?? 0;
-  if (hexTerrain(data, u.hex ?? '') === 'mountain') {
-    if (isMountainInfantry(u)) c *= 2;
-    else c += 1;
-  }
-  return c;
-}
-
 /** 朱可夫修正：苏方参战堆叠含朱可夫 → 比值向苏方偏移一列（official 9.3「左右修正」，方向 provisional 左=利于苏） */
 export function zhukovShift(units: UnitInstance[]): boolean {
   return units.some((u) => u.name.includes('朱可夫'));
 }
 
-/** 比值列：实际比值向防方取列（official）；朱可夫修正一列（provisional 方向） */
+/** 比值列：实际比值向防方取列（official 7.2 STEP FOUR）；朱可夫修正一列；
+ *  extraLeft＝天气/跨河等额外左移列数（rewrite 6.4.1/6.4.2/5.6.4，修正累进 7.2 STEP FIVE）。
+ *  上限截断由列清单天然实现（7.4.8：超上限取最大列后再修正）。 */
 export function pickOddsColumn(
   columns: string[],
   attack: number,
   defense: number,
   zhukov: boolean,
   attackerIsSoviet: boolean,
+  extraLeft = 0,
 ): string {
   const ratio = defense === 0 ? Number.POSITIVE_INFINITY : attack / defense;
   let best = columns[0]!;
@@ -287,6 +280,10 @@ export function pickOddsColumn(
     const sovietBetter = attackerIsSoviet ? idx + 1 : idx - 1;
     if (sovietBetter >= 0 && sovietBetter < columns.length) best = columns[sovietBetter]!;
   }
+  if (extraLeft > 0) {
+    const idx = columns.indexOf(best);
+    best = columns[Math.max(0, idx - extraLeft)]!;
+  }
   return best;
 }
 
@@ -295,26 +292,87 @@ function parseOdds(col: string): number {
   return a / b;
 }
 
-/** DR 城市豁免：大城市守军全为步兵 → DR 无效（transcribed 细则 provisional） */
+/** 比值低于表最小列 → 自动 AE（rewrite 7.4.7：不足 1:6 不允许进攻，无法避免则开局即 AE） */
+export function belowMinOdds(columns: string[], attack: number, defense: number): boolean {
+  const ratio = defense === 0 ? Number.POSITIVE_INFINITY : attack / defense;
+  return ratio < parseOdds(columns[0]!);
+}
+
+/** 步兵类型判定（rewrite 3.4.4：步兵/山地步兵/突击/方面军/装甲步兵；装甲/装甲骑兵除外；
+ *  卫戍/工厂/将领/游击/火箭炮等非步兵类型不算） */
+export function isInfantryType(u: UnitInstance): boolean {
+  if (u.marker || u.combat === null) return false;
+  if (u.cls === 'garrison' || u.cls === 'leader' || u.cls === 'guerrilla' || u.cls === 'rocket') return false;
+  if (u.name.includes('装甲步兵')) return true; // 装甲步兵兼具两类（rewrite 3.4.4 注）
+  return !u.armor;
+}
+
+/** DR 城市豁免（rewrite 7.3.1 DR + 转录 §3.5 一致）：守格为大城市/胜利城且守方至少 1 个步兵类型
+ *  单位 → 免撤；7.3.6：仍放置分散标记。 */
 export function drExempt(data: RulesData, defenders: UnitInstance[]): boolean {
   const hex = defenders[0]?.hex;
   if (!hex) return false;
   const city = data.map.hexes[hex]?.city;
-  if (city?.tier !== 'metro') return false;
-  return defenders.every((u) => !isArmorLike(u));
+  if (city?.tier !== 'metro' && city?.tier !== 'vp') return false;
+  return defenders.some((u) => isInfantryType(u));
 }
 
-/** DRi 城市豁免：大城/小城守军全为非步兵 → DRi 无效（transcribed 细则 provisional） */
+/** (DR) 城市豁免（rewrite 7.3.1 (DR)）：守格为任意城市（非城镇）且守方至少 1 个步兵类型单位 → 免撤。
+ *  ⚠ 转录 §3.5 DRi 记「≥1 非步兵」，与原文「≥1 步兵类型」矛盾——判转录误读（结果越弱豁免应越宽：
+ *  DR=大城/胜利城 → (DR)=任意城市，同一授予类型才自洽），以原文为准；冲突登记 m5-audit-report。 */
 export function driExempt(data: RulesData, defenders: UnitInstance[]): boolean {
   const hex = defenders[0]?.hex;
   if (!hex) return false;
   const city = data.map.hexes[hex]?.city;
-  if (city?.tier !== 'metro' && city?.tier !== 'city') return false;
-  return defenders.every((u) => isArmorLike(u));
+  if (!city || city.tier === 'town') return false;
+  return defenders.some((u) => isInfantryType(u));
 }
 
-function isArmorLike(u: UnitInstance): boolean {
-  return u.armor;
+/** 苏联境内大城市/胜利城 hex 清单（rewrite 5.6.2 城防 +1；1941 国境线无地图数据字段 → provisional） */
+const SOVIET_SIDE_CITIES = new Set([
+  // 苏联胜利城（Appendix I：莫斯科/列宁格勒/基辅/塞瓦斯托波尔/罗斯托夫/斯大林格勒/沃罗涅日/格罗兹尼）
+  '1306', '0308', '1816', '3018', '2911', '2804', '2108', '3907',
+  // 苏联侧大城市（map.json metro：雅罗斯拉夫尔/斯摩棱斯克/高尔基/图拉/哈尔科夫/第聂伯罗/斯大林诺）
+  '1203', '1211', '1501', '1708', '2211', '2414', '2611',
+]);
+
+/** 防御战力：山地（official 5.6.3 步兵+1/山地步兵×2，装甲不加）＋堡垒化（official 10.7.5：
+ *  装甲/突击不变、德军步兵集团军+2、苏方面军+3、苏第42/62集团军+2、其余步兵类型+1）
+ *  ＋苏军步兵于苏联境内大城市/胜利城（official 5.6.2 +1）。 */
+export function defenseStrength(data: RulesData, u: UnitInstance): number {
+  let c = u.combat ?? 0;
+  const hex = u.hex ?? '';
+  if (hexTerrain(data, hex) === 'mountain') {
+    if (isMountainInfantry(u)) c *= 2;
+    else if (isInfantryType(u)) c += 1;
+  }
+  if (u.markers.includes('fortified')) {
+    if (u.side === 'soviet' && u.cls === 'front') c += 3;
+    else if (u.side === 'soviet' && u.cls === 'army' && /第\s*42|第\s*62/.test(u.name)) c += 2;
+    else if (u.side === 'axis' && u.cls === 'army' && !u.armor) c += 2;
+    else if (isInfantryType(u)) c += 1;
+  } else {
+    const city = data.map.hexes[hex]?.city;
+    if (
+      u.side === 'soviet' &&
+      isInfantryType(u) &&
+      (city?.tier === 'metro' || city?.tier === 'vp') &&
+      SOVIET_SIDE_CITIES.has(hex)
+    ) {
+      c += 1;
+    }
+  }
+  return c;
+}
+
+/** 进攻战力：攻入山地时步兵类型 +1、山地步兵 ×2（official 5.6.3，per unit） */
+export function attackStrength(data: RulesData, u: UnitInstance, defenderHex: string): number {
+  let c = u.combat ?? 0;
+  if (hexTerrain(data, defenderHex) === 'mountain') {
+    if (isMountainInfantry(u)) c *= 2;
+    else if (isInfantryType(u)) c += 1;
+  }
+  return c;
 }
 
 /**

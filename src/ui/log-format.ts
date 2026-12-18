@@ -51,7 +51,9 @@ export function formatEvent(e: GameEvent, unitName: (id: string) => string): str
     case 'combat-declared':
       return `宣言战斗：${e.attackerHex} → ${e.defenderHex}`;
     case 'combat-resolved':
-      return `⚔ 战斗 ${e.odds}｜掷骰 ${DIE_PIPS[e.die - 1]}（${e.die}）→ ${e.result}`;
+      return e.die === undefined
+        ? `⚔ 战斗 ${e.odds}｜自动裁定 → ${e.result}`
+        : `⚔ 战斗 ${e.odds}｜掷骰 ${DIE_PIPS[e.die - 1]}（${e.die}）→ ${e.result}`;
     case 'unit-eliminated':
       return `☠ ${unitName(e.unitId)} 于 ${e.hex} 被消灭`;
     case 'unit-scattered':

@@ -1,0 +1,1294 @@
+{
+ "scenario": "剧本2：蓝色行动",
+ "seed": 19420628,
+ "turns": 12,
+ "commands": [
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0004",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0005",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0006",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0007",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0008",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0009",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0010",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0011",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0012",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0013",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0014",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0015",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0016",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0017",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0018",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0019",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0020",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0021",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0022",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0023",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0024",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0025",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0026",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0027",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0028",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0029",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0030",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0031",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0032",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0033",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0034",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0035",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0036",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0037",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0039",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0040",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0041",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0042",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0043",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0044",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0045",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0046",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0047",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0048",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0049",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0050",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0051",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0052",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0053",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0054",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0055",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0056",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0057",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0059",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0063",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0066",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0067",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0068",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0069",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0070",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0071",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0072",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0073",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0074",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0075",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0076",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0077",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0078",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0079",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0080",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0081",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0082",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0083",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0084",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0085",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0086",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0087",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0088",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0089",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0090",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0091",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0092",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0093",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0094",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0095",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0096",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0097",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0098",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0099",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0100",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0101",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0102",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0103",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0104",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0108",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0109",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0110",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0111",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0112",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0113",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0114",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0115",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0116",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0117",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0118",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0119",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0122",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0123",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0124",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0125",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0126",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0127",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0128",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0129",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0130",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0131",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0132",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0133",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0136",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0137",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0138",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0139",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0140",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0141",
+   "add": [
+    "attack-exempt"
+   ],
+   "remove": []
+  },
+  {
+   "type": "SET_MARKERS",
+   "unitId": "U0001",
+   "add": [],
+   "remove": []
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  },
+  {
+   "type": "END_PHASE"
+  }
+ ],
+ "finalHash": "033c6b85"
+}

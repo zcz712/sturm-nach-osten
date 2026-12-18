@@ -187,17 +187,34 @@ export function resolveCombat(state: GameState, pc: PendingCombat, ctx: EngineCo
   if (defenders.length === 0) {
     return [{ type: 'illegal', command: { type: 'RESOLVE_COMBAT', combatId: pc.id }, reason: '守格无敌军' }];
   }
-  const attack = attackers.reduce((s, u) => s + (u.combat ?? 0), 0);
+  // 攻方战力：攻入山地时步兵类型 +1、山地步兵 ×2（rewrite 5.6.3，per unit）
+  const attack = attackers.reduce((s, u) => s + R.attackStrength(ctx.data, u, pc.defenderHex), 0);
   const defense = defenders.reduce((s, u) => s + R.defenseStrength(ctx.data, u), 0);
   const tableId = R.pickCombatTable(state, ctx.data, attackerSide, pc.defenderHex);
   const table = tableId === 'A' ? ctx.data.crtA : ctx.data.crtB;
+  // 列左移累进（rewrite 6.4.1 泥泞全部突击左移 1 / 6.4.2 降雪轴心左移 1 / 5.6.4 跨河左移 1；
+  // 转录 §4.2 将列移仅记于强袭表且标进阶，与原文冲突，以原文为准——登记 m5-audit-report）。
+  // 单攻格宣言模型下无「非河侧齐力攻击」豁免场景（5.6.4 例外不适用）；封冻河流由 riverBetween 判定。
+  let extraLeft = 0;
+  if (state.weather === 'rain') extraLeft += 1;
+  if (state.weather === 'snow' && attackerSide === 'axis') extraLeft += 1;
+  if (R.riverBetween(ctx.data, pc.attackerHex, pc.defenderHex, state)) extraLeft += 1;
   const col = R.pickOddsColumn(
     table.columns,
     attack,
     defense,
     R.zhukovShift(attackerSide === 'soviet' ? attackers : defenders),
     attackerSide === 'soviet',
+    extraLeft,
   );
+  // rewrite 7.4.7：比值低于表最小列（1:6）自动 AE——无掷骰（官方时机为战斗阶段开始，
+  // 引擎于结算时执行，时机偏差登记 m5-audit-report；转录 bounds.belowMinResult='AE' 一致）。
+  if (R.belowMinOdds(table.columns, attack, defense)) {
+    events.push({ type: 'combat-resolved', combatId: pc.id, odds: `${col}↓`, result: 'AE' });
+    applyResult(state, ctx, pc, attackerSide, attackers, defenders, 'AE', events, attack, defense);
+    state.combatsResolved += 1;
+    return events;
+  }
   const die = rollD6(state, ctx);
   const result = (table.rows as Record<string, string[]>)[String(die)]![table.columns.indexOf(col)]!;
   events.push({ type: 'combat-resolved', combatId: pc.id, die, odds: col, result });
@@ -222,10 +239,17 @@ function applyResult(
   const has = (code: string) => result.includes(code);
   const isCity = !!ctx.data.map.hexes[pc.defenderHex]?.city;
 
-  // DR 豁免判定（transcribed 细则 provisional）：DR×大城市全步兵 / DRi×大城小城全非步兵
+  // DR/(DR) 城市豁免（rewrite 7.3.1 + 转录 §3.5：≥1 步兵类型 + 相应等级城市 → 免撤）
   const drImmune =
     (result.startsWith('DR') && !result.startsWith('DRi') && R.drExempt(ctx.data, defenders)) ||
     (result.startsWith('DRi') && R.driExempt(ctx.data, defenders));
+
+  // 换损需求与超杀反转（rewrite 7.3.1/7.3.2；转录 §3.5）：
+  // TX=攻方总战力（双方全灭）；2X=守方×2；EX/AL=守方战力。
+  // EX/2X 时攻方总战力 < 需求 → 攻方全灭、守方改损失「≤攻方总战力且尽量接近」（7.3.2 反向 DX）。
+  const exchangeRequired = has('TX') ? attack : has('2X') ? defense * 2 : has('EX') || has('AL') ? defense : 0;
+  const overkill = (has('EX') || has('2X')) && !has('TX') && attack < exchangeRequired;
+  const dxMode = has('DX') && !has('EX') && !has('TX') && !has('2X');
 
   if (has('AE')) {
     // AE：进攻方全灭
@@ -235,41 +259,80 @@ function applyResult(
       events.push({ type: 'unit-eliminated', unitId: a.id, hex: pc.attackerHex });
     }
   }
-  if (has('EX') || has('TX') || has('DX') || has('DE')) {
-    // 守方被消灭类（EX/TX 含攻方换损，见下）
-    for (const d of defenders) {
-      d.alive = false;
-      d.hex = null;
-      events.push({ type: 'unit-eliminated', unitId: d.id, hex: pc.defenderHex });
+  if (has('EX') || has('TX') || has('DX') || has('DE') || has('2X')) {
+    // 守方被消灭类（EX/TX/DX/2X 含攻方换损，见下）；2X=同 EX 但攻方损两倍（rewrite 7.3.1，
+    // 转录 §3.5「同 EX 但两倍」——原实现漏灭守军已修）。
+    if (overkill) {
+      // rewrite 7.3.2：守方仅消灭总战力 ≤ 攻方总战力且尽量接近者（守方所有者选择权 provisional=贪心近似）
+      let cap = attack;
+      const byDesc = [...defenders].sort((a, b) => R.defenseStrength(ctx.data, b) - R.defenseStrength(ctx.data, a));
+      for (const d of byDesc) {
+        const c = R.defenseStrength(ctx.data, d);
+        if (c <= cap) {
+          d.alive = false;
+          d.hex = null;
+          cap -= c;
+          events.push({ type: 'unit-eliminated', unitId: d.id, hex: pc.defenderHex });
+        }
+      }
+    } else {
+      for (const d of defenders) {
+        d.alive = false;
+        d.hex = null;
+        events.push({ type: 'unit-eliminated', unitId: d.id, hex: pc.defenderHex });
+      }
     }
   }
-  if (has('DR') && !drImmune && !has('DE')) {
+  if (has('DR') && !has('DE') && !has('AE')) {
+    // DR/DRi（含 DR+AL / DRi+AL 复合，rewrite 7.3.7 先 DR 后 AL）
     for (const d of defenders) {
-      retreatUnit(state, ctx, d, pc.attackerHex, events);
+      if (drImmune || !retreatUnit(state, ctx, d, pc.attackerHex, events)) continue; // 免撤 / 无法撤退转 DD 已遣散
       // 分散标记：击退加盖、下回合不可动、恢复阶段移除（official FR-7/R-19）
       if (!d.markers.includes('scattered')) d.markers.push('scattered');
       events.push({ type: 'markers-changed', unitId: d.id, markers: [...d.markers] });
     }
-  } else if (drImmune) {
-    events.push({ type: 'markers-changed', unitId: defenders[0]!.id, markers: [...defenders[0]!.markers] });
-  }
-  // 攻方换损（EX/TX/2X/AL）：按守方战力等值消灭攻方单位（provisional 选弱者先）
-  const exchangeLoss = has('TX') ? attack : has('2X') ? defense * 2 : has('EX') ? defense : has('AL') ? 1 : 0;
-  if (exchangeLoss > 0 && !has('AE')) {
-    let remaining = exchangeLoss;
-    const sorted = [...attackers].sort((a, b) => (a.combat ?? 0) - (b.combat ?? 0));
-    for (const a of sorted) {
-      if (remaining <= 0) break;
-      a.alive = false;
-      a.hex = null;
-      remaining -= a.combat ?? 0;
-      events.push({ type: 'unit-eliminated', unitId: a.id, hex: pc.attackerHex });
+    // rewrite 7.3.6：DR/(DR) 一律分散，即使未撤退（豁免守军留在原地仍打散）
+    if (drImmune) {
+      for (const d of defenders) {
+        if (!d.markers.includes('scattered')) d.markers.push('scattered');
+        events.push({ type: 'markers-changed', unitId: d.id, markers: [...d.markers] });
+      }
     }
   }
-  // 战后推进（DE/DD/DX 类守方消灭/撤出后；official 7.8）：
-  // 默认 1 格；装甲资格 2 格（勘误 R-18 资格），第 2 格需 2 点移动力、跨河 +1、雨天禁第 2 格（provisional 细节）；
-  // DE/DD/DX 可无视 EZOC 两格推进（official 7.8.2a 勘误）。
-  const captureResult = has('DE') || has('DX') || (has('DD') && !drImmune);
+  // 攻方换损（rewrite 7.3.1/7.3.2；转录 §3.5）：
+  //   EX/2X/AL=选消攻方战力之和 ≥ 需求（选弱者先 provisional——7.3.5 选择权归所有者，留档）；
+  //   DX=攻方消灭总战力 ≤ 守方战力且尽量接近（转录 §3.5 记「相等」，取近值实现）；
+  //   TX=双方全灭。
+  if (!has('AE')) {
+    if (dxMode && defense > 0) {
+      let cap = defense;
+      const byDesc = [...attackers].sort((a, b) => (b.combat ?? 0) - (a.combat ?? 0));
+      for (const a of byDesc) {
+        const c = a.combat ?? 0;
+        if (c > 0 && c <= cap) {
+          a.alive = false;
+          a.hex = null;
+          cap -= c;
+          events.push({ type: 'unit-eliminated', unitId: a.id, hex: pc.attackerHex });
+        }
+      }
+    } else if (exchangeRequired > 0) {
+      let remaining = exchangeRequired;
+      const sorted = [...attackers].sort((a, b) => (a.combat ?? 0) - (b.combat ?? 0));
+      for (const a of sorted) {
+        if (remaining <= 0) break;
+        a.alive = false;
+        a.hex = null;
+        remaining -= a.combat ?? 0;
+        events.push({ type: 'unit-eliminated', unitId: a.id, hex: pc.attackerHex });
+      }
+    }
+  }
+  // 战后推进（official 7.7.3；转录 §3.6）：DE/DD/DX/DR/(DR) 清空守格后可推进 1 格（进守格或其相邻非敌占格，
+  // 引擎简化为恒进守格 provisional）；DE/DD/DX 可无视 EZOC 两格推进（official 7.8.2a 勘误，2 格细则 provisional）；
+  // EX/TX 不可推进（rewrite 7.7.3.a 未列）；DR 豁免守军未撤 → 未清空 → 不推进。
+  const captureResult =
+    has('DE') || has('DX') || (has('DD') && !drImmune) || (has('DR') && !drImmune && !has('AE'));
   if (captureResult && !has('AE')) {
     const survivors = attackers.filter((a) => a.alive);
     const ignoreZoc = has('DE') || has('DX') || has('DD'); // 7.8.2a 勘误
@@ -290,8 +353,13 @@ function applyResult(
   }
 }
 
-/** DR 撤退：相邻无单位且非攻方格且非水面；无路则灭（细则 m1-rules 全量替换 provisional） */
-function retreatUnit(state: GameState, ctx: EngineContext, d: UnitInstance, attackerHex: string, events: GameEvent[]): void {
+/**
+ * DR/(DR) 撤退：相邻无单位且非攻方格且非水面。
+ * rewrite 7.3.4/7.7.1d + 转录 §3.5 进阶补充：无法撤退 → 转 DD（遣散/逃脱；EC/NR 引擎未实现 → 转换恒成立）。
+ * 引擎 provisional 全员有补给 → 按「遣散」处理：移除 + 回收 SP=战力-1（大规模-2，转录 §2.3〔7.9〕基础规则）。
+ * 返回 true=已撤退；false=原地（豁免）或已遣散。
+ */
+function retreatUnit(state: GameState, ctx: EngineContext, d: UnitInstance, attackerHex: string, events: GameEvent[]): boolean {
   const from = d.hex!;
   const p = parseHex(from)!;
   const neighbors = hexNeighbors(p.col, p.row);
@@ -308,13 +376,16 @@ function retreatUnit(state: GameState, ctx: EngineContext, d: UnitInstance, atta
     }
   }
   if (options.length === 0) {
+    const gain = Math.max(0, (d.combat ?? 0) - (d.largeScale ? 2 : 1));
     d.alive = false;
     d.hex = null;
-    events.push({ type: 'unit-eliminated', unitId: d.id, hex: from });
-  } else {
-    d.hex = options[0]!;
-    events.push({ type: 'unit-retreated', unitId: d.id, from, to: options[0]! });
+    state.sp[d.side] += gain;
+    events.push({ type: 'disbanded', unitId: d.id, spGained: gain });
+    return false;
   }
+  d.hex = options[0]!;
+  events.push({ type: 'unit-retreated', unitId: d.id, from, to: options[0]! });
+  return true;
 }
 
 /* ============================== 命令调度 ============================== */

@@ -312,7 +312,8 @@ describe('战报与引擎事件一致（M2 退出标准③）', () => {
       const ev = combatEvents[i]!;
       expect(combatLines[i]).toContain(ev.odds);
       expect(combatLines[i]).toContain(ev.result);
-      expect('⚀⚁⚂⚃⚄⚅'[ev.die - 1]).toBeTruthy();
+      // die 仅在掷骰结算时存在（<1:6 自动 AE 无骰，rewrite 7.4.7）
+      if (ev.die !== undefined) expect('⚀⚁⚂⚃⚄⚅'[ev.die - 1]).toBeTruthy();
     }
     expect(lines.some((l) => l.includes('补员/增援阶段'))).toBe(true);
     expect(lines.some((l) => l.includes('战斗阶段'))).toBe(true);
