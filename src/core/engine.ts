@@ -348,6 +348,23 @@ export function applyCommand(state: GameState, cmd: Command, ctx: EngineContext)
         const to = cmd.path[i]!;
         u.hex = to;
         events.push({ type: 'unit-moved', unitId: u.id, from, to, costMp: 0 });
+        // 占领翻控制（official：城市控制随敌军占据而改变；M4 修正——此前只有
+        // 战斗战后推进翻控制，MOVE 进空城不翻，导致空城永远无法易手）：
+        // 进入敌方控制的城市/城镇且该格无守军 → 控制翻转；轴心占据工厂城 → 毁厂
+        //（与 SET_CONTROL / 战斗推进语义一致）
+        if (ctx.data.map.hexes[to]?.city && state.control.cities[to] !== u.side) {
+          const defenders = Object.values(state.units).filter(
+            (x) => x.alive && x.hex === to && x.side !== u.side && !x.marker && !x.noZoc && x.combat !== null && x.cls !== 'leader',
+          );
+          if (defenders.length === 0) {
+            state.control.cities[to] = u.side;
+            events.push({ type: 'control-changed', hex: to, side: u.side });
+            if (u.side === 'axis' && state.control.factories[to]) {
+              state.control.factories[to] = false;
+              events.push({ type: 'factory-destroyed', hex: to });
+            }
+          }
+        }
       }
       u.markers = u.markers.filter((m) => m !== 'strategic-declared');
       return events;

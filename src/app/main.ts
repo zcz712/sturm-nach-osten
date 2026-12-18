@@ -14,6 +14,8 @@ import { formatLog } from '../ui/log-format.js';
 import { toSave, fromSave, serializeSave, parseSave, saveToSlot, loadFromSlot, type SaveDocument } from '../ui/persist.js';
 import { findPath } from '../ui/pathfind.js';
 import { NetClient, type NetStatus } from '../net/client.js';
+import { AIAgent } from '../ai/agent.js';
+import type { AIConfig } from '../ai/agent.js';
 
 const data = loadRulesDataForBrowser();
 const DATA_VERSION = dataVersionHash(data);
@@ -31,6 +33,21 @@ app.innerHTML = `
     <span class="title">突击东方</span>
     <select id="scenario"></select>
     <label>种子 <input id="seed" value="19410622" size="10" /></label>
+    <label>模式
+      <select id="mode">
+        <option value="hotseat">双人热座</option>
+        <option value="ai-axis">人机 · AI 执德军</option>
+        <option value="ai-soviet">人机 · AI 执苏军</option>
+        <option value="ai-demo">AI 演示（双方 AI）</option>
+      </select>
+    </label>
+    <label>难度
+      <select id="ai-diff">
+        <option value="1">难度一</option>
+        <option value="2">难度二</option>
+        <option value="3">难度三</option>
+      </select>
+    </label>
     <button id="new">新对局</button>
     <button id="net">联机</button>
     <span class="spacer"></span>
@@ -150,6 +167,63 @@ function escapeHtml(s: string): string {
 window.addEventListener('error', (e) => showErrorOverlay('前端异常已捕获', e.message + '\n' + (e.error?.stack ?? '')));
 window.addEventListener('unhandledrejection', (e) => showErrorOverlay('未处理的 Promise 异常', String(e.reason)));
 
+/* ------------------------------ AI（M4/FR-14） ------------------------------ */
+
+const modeSel = document.getElementById('mode') as HTMLSelectElement;
+const aiDiffSel = document.getElementById('ai-diff') as HTMLSelectElement;
+let aiTimer: number | null = null;
+
+/** 当前模式下的 AI 执手配置；hotseat = 无 AI */
+function aiConfigs(): { axis?: AIConfig; soviet?: AIConfig } {
+  const d = Number(aiDiffSel.value) as 1 | 2 | 3;
+  const mode = modeSel.value;
+  if (mode === 'hotseat') return {};
+  if (mode === 'ai-axis') return { axis: { side: 'axis', difficulty: d } };
+  if (mode === 'ai-soviet') return { soviet: { side: 'soviet', difficulty: d } };
+  return { axis: { side: 'axis', difficulty: d }, soviet: { side: 'soviet', difficulty: d } };
+}
+
+/** AI 行动泵：AI 执手轮到行动时逐命令执行（70ms/命令，战斗结算 350ms 便于观看）。
+ *  全部命令经 session.apply 由引擎终裁——与 UI/联机同一命令通道（§3.2）。 */
+function pumpAi(): void {
+  if (aiTimer !== null) return; // 已在泵中
+  if (!session || net?.roomCode) return; // 联机模式禁 AI（互斥）
+  const cfgs = aiConfigs();
+  const cfg = session.state.activeSide === 'axis' ? cfgs.axis : cfgs.soviet;
+  if (!cfg) return;
+  const agent = new AIAgent(session, cfg, 25_000);
+  const step = (): void => {
+    if (!session) return;
+    if (session.state.activeSide !== cfg.side) {
+      aiTimer = null;
+      refresh(); // 行动权移交 → 触发下一侧（AI 演示模式）或交还玩家
+      return;
+    }
+    const cmd = agent.nextCommand();
+    if (!cmd) {
+      aiTimer = null;
+      refresh();
+      return;
+    }
+    const { illegal } = session.apply(cmd);
+    if (illegal) pushMessages([{ kind: 'error', text: `AI 非法命令被引擎拒绝：${cmd.type}` }]);
+    refresh();
+    aiTimer = window.setTimeout(step, cmd.type === 'RESOLVE_COMBAT' ? 350 : 70);
+  };
+  aiTimer = window.setTimeout(step, 120);
+}
+
+modeSel.onchange = () => {
+  if (aiTimer !== null) {
+    window.clearTimeout(aiTimer);
+    aiTimer = null;
+  }
+  pumpAi();
+};
+aiDiffSel.onchange = () => {
+  pushMessages([{ kind: 'info', text: `AI 难度已设为难度${aiDiffSel.value}（下次 AI 行动生效）` }]);
+};
+
 /* ------------------------------ 联机（M3/FR-12） ------------------------------ */
 
 const netOverlay = document.getElementById('net-overlay')!;
@@ -194,6 +268,10 @@ function ensureNet(): NetClient {
       onRebuilt: () => {
         // 加入/重连追平/快照重同步：会话被替换 → 重绑壳层与战报
         if (net?.session && net?.controller) {
+          if (aiTimer !== null) {
+            window.clearTimeout(aiTimer);
+            aiTimer = null;
+          }
           session = net.session;
           controller = net.controller;
           renderedEventCount = 0;
@@ -250,10 +328,17 @@ document.getElementById('net-leave')!.onclick = () => {
   pushMessages([{ kind: 'info', text: '已退出房间，回到本地热座（当前局面保留）' }]);
 };
 
-/** 联机权限门：非己方轮（含观战）拒绝操作入口 */
+/** 操作权限门：联机非己方轮（含观战）+ 人机模式 AI 执手轮，拒绝手动操作入口 */
 function netGate(): { kind: string; text: string }[] | null {
   if (net && net.role && !net.isMyTurn()) {
     return [{ kind: 'warn', text: net.role === 'spectator' ? '观战模式只读' : '联机：等待对方行动…' }];
+  }
+  if (!session || net?.roomCode) return null; // 联机模式无 AI
+  const cfgs = aiConfigs();
+  if (Object.keys(cfgs).length === 0) return null;
+  const side = session.state.activeSide;
+  if ((side === 'axis' && cfgs.axis) || (side === 'soviet' && cfgs.soviet)) {
+    return [{ kind: 'warn', text: `人机模式：${side === 'axis' ? '德军' : '苏军'}由 AI 执手（难度${aiDiffSel.value}），等待 AI 行动…` }];
   }
   return null;
 }
@@ -448,6 +533,7 @@ function refresh(messages?: { kind: string; text: string }[]): void {
   appendLog();
   updatePanels();
   render();
+  pumpAi(); // AI 轮次自动接管（泵内去重：已在泵中则忽略）
 }
 
 function newGame(): void {
