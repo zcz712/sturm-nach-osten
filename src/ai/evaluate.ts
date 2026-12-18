@@ -264,7 +264,7 @@ export function scoreMoveDest(
           : Object.values(state.units).some(
               (x) => x.alive && x.hex && x.side !== side && !x.marker && hexDistance(x.hex, dest) <= 6,
             );
-        if (threatened) score += 1.0;
+        if (threatened) score += 2.5;
       }
     }
   }
@@ -311,6 +311,8 @@ export function scoreMoveDest(
     const dp = parseHex(dest);
     let bestOdds = 0;
     let bestPreyDef = Number.POSITIVE_INFINITY;
+    let joined = 0;
+    let defSum = 0;
     if (dp) {
       const from = u.hex!;
       let own = cache ? (cache.ownStrength.get(dest) ?? 0) : 0;
@@ -322,7 +324,7 @@ export function scoreMoveDest(
         }
       }
       if (hexDistance(from, dest) <= 2) own = Math.max(0, own - (u.combat ?? 0)); // 去重
-      const joined = own + (u.combat ?? 0);
+      joined = own + (u.combat ?? 0);
       const neighbors = hexNeighbors(dp.col, dp.row);
       for (const dir of Object.keys(neighbors) as EdgeSide[]) {
         const nb = formatHex(neighbors[dir]!.col, neighbors[dir]!.row);
@@ -331,6 +333,7 @@ export function scoreMoveDest(
         );
         if (!hasEnemy) continue;
         const def = defenseStrengthAt(data, state, nb, enemy, cache);
+        defSum += def;
         if (def < bestPreyDef) bestPreyDef = def;
         const odds = def > 0 ? joined / def : Number.POSITIVE_INFINITY;
         if (odds > bestOdds) bestOdds = odds;
@@ -339,6 +342,9 @@ export function scoreMoveDest(
     if (bestOdds >= 1.5) score += 0.5;
     if (bestOdds >= (opts.minOdds ?? 2)) score += 0.4;
     if (bestOdds < 1.5 && (opts.plannedAttackHexes?.size ?? 0) === 0) score -= 0.9;
+    // 孤军深入：加入后战力仍明显低于邻敌防御合计（打不过还挨打）→ 重罚
+    //（难度三批量败局=先锋装甲孤军被苏军反杀，净丢 8 点物质）
+    if (bestOdds < 1.5 && joined * 1.25 < defSum) score -= 1.5;
     // 猎杀激励：相邻弱守敌军（防御 ≤6）且加入后比值 ≥2 → 攻击机会值得抢位
     if (bestPreyDef <= 6 && bestOdds >= 2) score += 1.2;
   }
