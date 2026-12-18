@@ -182,7 +182,7 @@ export function evaluateState(data: RulesData, state: GameState, side: Side, sty
   }
   const mat = (list: UnitInstance[]) => list.reduce((sum, u) => sum + (u.combat ?? 0) + (u.armor ? 2 : 0), 0);
   s += 1.0 * (mat(mine) - mat(theirs));
-  s += 6.0 * (cache ? vpFromCache(cache, state, data, side) - vpFromCache(cache, state, data, enemy)
+  s += 8.0 * (cache ? vpFromCache(cache, state, data, side) - vpFromCache(cache, state, data, enemy)
                     : R.computeVp(state, data, side) - R.computeVp(state, data, enemy));
   s += 0.15 * (state.sp[side] - state.sp[enemy]);
 
@@ -236,7 +236,7 @@ export function scoreMoveDest(
   // 夺城前景：进入无守军的敌控城市（控制翻转走战斗推进，但占住即形成威胁）
   const destCity = data.map.hexes[dest]?.city;
   if (destCity && state.control.cities[dest] !== side && !enemyOccupies(state, dest, side, cache)) {
-    score += 2.0 * (destCity.vp ?? 0.5);
+    score += 3.0 * (destCity.vp ?? 0.5);
   }
   // 地形防御（山地/沼泽略优）
   const t = data.map.hexes[dest]?.terrain;
@@ -249,6 +249,24 @@ export function scoreMoveDest(
     if (fromCity && state.control.cities[from] === side && hexDistance(dest, from) > 1) score -= 2.2;
     // 友军支援
     score += 0.1 * adjacentFriendlyCount(state, dest, side, cache);
+  }
+  // 驻防激励：进入「受威胁（敌 6 格内）且无守军」的己控城市 → 加分
+  //（后方单位自动补位驻防；与盈余定向重建互补，不动前线）
+  {
+    const destCityObj = destCity;
+    if (destCityObj && state.control.cities[dest] === side) {
+      const hasGuard = (cache?.byHex.get(dest) ?? Object.values(state.units).filter((x) => x.alive && x.hex === dest)).some(
+        (x) => x.side === side && !x.marker && !x.noZoc && x.combat !== null && x.cls !== 'leader',
+      );
+      if (!hasGuard) {
+        const threatened = cache
+          ? cache.enemyHexList.some((h) => hexDistance(h, dest) <= 6)
+          : Object.values(state.units).some(
+              (x) => x.alive && x.hex && x.side !== side && !x.marker && hexDistance(x.hex, dest) <= 6,
+            );
+        if (threatened) score += 1.0;
+      }
+    }
   }
   // 家园守备（双方通用；M4 批量实测轴心侧主要败因=倾巢而出后后方空城被
   // 敌军游荡单位占领）：离开己控城市且城周将无其他守军、且 6 格内有敌军
@@ -322,7 +340,7 @@ export function scoreMoveDest(
     if (bestOdds >= (opts.minOdds ?? 2)) score += 0.4;
     if (bestOdds < 1.5 && (opts.plannedAttackHexes?.size ?? 0) === 0) score -= 0.9;
     // 猎杀激励：相邻弱守敌军（防御 ≤6）且加入后比值 ≥2 → 攻击机会值得抢位
-    if (bestPreyDef <= 6 && bestOdds >= 2) score += 0.9;
+    if (bestPreyDef <= 6 && bestOdds >= 2) score += 1.2;
   }
   // 暴露度：dest 附近敌我力量差
   score -= 0.04 * threatAround(state, dest, side, cache);

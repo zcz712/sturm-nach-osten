@@ -105,6 +105,27 @@ function movableUnits(state: GameState, side: Side): UnitInstance[] {
  *   field = 结算野战攻击所需比值；city = 结算对城市守军攻击所需比值。
  * 宣言仍全覆盖（义务），结算只打达阈值的好仗——未结算 pc 由 END_PHASE 清空。
  */
+/**
+ * 孤立守军豁免：守格敌军 2 格内无任何友军（渗入腹地的游荡单位）→ 宣言阈值放宽 1.5。
+ * 围歼孤立乱兵收益高（其每回合翻 VP 城是批量实测主要败因），值得冒险打低比值。
+ */
+function loneDefenderRelief(
+  state: GameState,
+  defHex: string,
+  attacker: Side,
+  cache?: EvalCache,
+): number {
+  const defender: Side = attacker === 'axis' ? 'soviet' : 'axis';
+  const unitsAt = cache?.byHex.get(defHex) ?? Object.values(state.units).filter((x) => x.alive && x.hex === defHex);
+  if (!unitsAt.some((x) => x.side === defender && !x.marker && x.combat !== null)) return 0;
+  const list =
+    cache?.enemyHexList ??
+    Object.values(state.units)
+      .filter((x) => x.alive && x.hex && x.side === defender && !x.marker)
+      .map((x) => x.hex!);
+  return list.some((h) => h !== defHex && hexDistance(h, defHex) <= 2) ? 0 : 1.5;
+}
+
 function attackOddsThresholds(cfg: AIConfig): { field: number; city: number } {
   if (cfg.difficulty === 'random' || cfg.difficulty === 'rule-only') return { field: 0, city: 0 };
   if (cfg.side === 'axis') {
@@ -143,6 +164,8 @@ interface Cursor {
   resolving: boolean;
   /** combat：义务再收敛循环轮次（限次防死循环） */
   combatCycle: number;
+  /** supply：盈余定向驻防已投放（每阶段至多 1） */
+  surplusGarrison: number;
 }
 
 export class AIAgent {
@@ -164,7 +187,7 @@ export class AIAgent {
       cache: null,
       blitzedDeclared: new Set<string>(),
     };
-    this.cursor = { phase: '' as Phase, unitIdx: 0, units: [], queue: [], rebuilt: 0, stacks: [], stackIdx: 0, resolving: false, combatCycle: 0 };
+    this.cursor = { phase: '' as Phase, unitIdx: 0, units: [], queue: [], rebuilt: 0, stacks: [], stackIdx: 0, resolving: false, combatCycle: 0, surplusGarrison: 0 };
   }
 
   /**
@@ -176,7 +199,7 @@ export class AIAgent {
     if (st.activeSide !== this.cfg.side) return null;
     if (st.phase !== this.cursor.phase) {
       // 阶段切换：重置游标
-      this.cursor = { phase: st.phase, unitIdx: 0, units: [], queue: [], rebuilt: 0, stacks: [], stackIdx: 0, resolving: false, combatCycle: 0 };
+      this.cursor = { phase: st.phase, unitIdx: 0, units: [], queue: [], rebuilt: 0, stacks: [], stackIdx: 0, resolving: false, combatCycle: 0, surplusGarrison: 0 };
       this.env.blitzedDeclared.clear();
       if (st.phase === 'movement') this.cursor.units = movableUnits(st, this.cfg.side);
       if (st.phase === 'combat') this.cursor.stacks = [...this.collectStackHexes(st)];
@@ -240,6 +263,39 @@ export class AIAgent {
         return { type: 'REBUILD', unitId: u.id, hex };
       }
       if (!placed) break;
+    }
+    // 战役级补强（盈余定向驻防）：正常配额用尽且 SP 仍有盈余时，每阶段额外重建
+    // 1 个单位直接投放「受威胁（敌 6 格内）且无守军」的己控胜利城——纯增量、
+    // 不占前线重建配额（防敌军游荡单位占领后方空城；批量实测轴心侧主要败因）
+    if (this.cfg.difficulty !== 'random' && this.cursor.surplusGarrison === 0 && Date.now() <= this.env.deadline) {
+      const enemy: Side = side === 'axis' ? 'soviet' : 'axis';
+      const enemyHexes = Object.values(st.units)
+        .filter((x) => x.alive && x.hex && x.side === enemy && !x.marker)
+        .map((x) => x.hex!);
+      const pool = Object.values(st.units).filter(
+        (u) => u.side === side && !u.alive && !u.marker && u.combat !== null && !u.markers.includes('out-of-supply') && (u.combat ?? 0) <= st.sp[side],
+      );
+      if (pool.length > 0) {
+        const u = pool.sort((a, b) => (b.combat ?? 0) - (a.combat ?? 0) || a.id.localeCompare(b.id))[0]!;
+        const targets = this.env.data.victoryCities.cities
+          .filter((c) => st.control.cities[c.hex] === side)
+          .filter(
+            (c) =>
+              !(this.env.cache?.byHex.get(c.hex) ?? Object.values(st.units).filter((x) => x.alive && x.hex === c.hex)).some(
+                (x) => x.side === side && !x.marker && !x.noZoc && x.combat !== null && x.cls !== 'leader',
+              ) && enemyHexes.some((h) => hexDistance(h, c.hex) <= 6),
+          )
+          .sort((a, b) => (b.points ?? 1) - (a.points ?? 1) || nearestDist(a.hex, enemyHexes) - nearestDist(b.hex, enemyHexes));
+        for (const c of targets) {
+          const leg = R.validateRebuild(st, this.env.data, c.hex);
+          if (!leg.ok) continue;
+          const limit = R.deploymentLimit(this.env.data, c.hex);
+          const existing = Object.values(st.units).filter((x) => x.alive && x.hex === c.hex && !x.marker);
+          if (limit !== null && R.stackPoints(existing) + R.stackPoints([u]) > limit) continue;
+          this.cursor.surplusGarrison = 1;
+          return { type: 'REBUILD', unitId: u.id, hex: c.hex };
+        }
+      }
     }
     return { type: 'END_PHASE' };
   }
@@ -417,7 +473,12 @@ export class AIAgent {
         oddsOf(this.env.data, st, hex, e, side, this.env.cache ?? undefined);
       const aggressive =
         this.cfg.difficulty !== 'rule-only' &&
-        enemies.some((e) => bestOddsFor(e) >= (this.env.data.map.hexes[e]?.city ? th.city : th.field));
+        enemies.some(
+          (e) =>
+            bestOddsFor(e) >=
+            (this.env.data.map.hexes[e]?.city ? th.city : th.field) -
+              loneDefenderRelief(st, e, side, this.env.cache ?? undefined),
+        );
       const forced = anyMoved || this.cfg.difficulty === 'random' || this.cfg.difficulty === 'rule-only';
       if (aggressive || forced) {
         // 义务：攻击相邻全部敌军（同一守格不重复宣言）
