@@ -377,25 +377,30 @@ export class AIAgent {
       }, 0);
       const effectiveStay = curBest === 1 ? Math.max(stayScore, 1.4) : stayScore;
       if (this.cfg.difficulty === 3) {
-        // L2：前 3 名候选克隆推演 1 层前瞻（超时降级贪心）；与原地评估比较
-        let bestScore = -Number.POSITIVE_INFINITY;
-        const stayEval =
-          evaluateState(this.env.data, st, side, this.env.style, this.env.cache ?? undefined) + effectiveStay;
-        for (const c of cands.slice(0, 3)) {
-          if (Date.now() > this.env.deadline) break;
-          const path = findPath(st, this.env.data, u, c.dest, false);
-          if (!path) continue;
-          const snap = structuredClone(st) as GameState;
-          const ev = applyCommand(snap, { type: 'MOVE', unitId: u.id, path: path.path }, { data: this.env.data, rng: () => 0.5 });
-          if (ev.some((e) => e.type === 'illegal')) continue;
-          const s = evaluateState(this.env.data, snap, side, this.env.style, this.env.cache ?? undefined) + c.score * 0.2;
-          if (s > bestScore) {
-            bestScore = s;
-            chosen = c.dest;
+        // L2 = 贪心优先 + 1 层前瞻否决（超时降级纯贪心）：默认采纳与难度二相同的
+        // 贪心最优；仅当推演显示局面明显变差时否决。旧「推演择优制」被批量实测
+        // 证伪——单单位移动一格的全局评估差（±0.1~0.3）被 effectiveStay 压过，
+        // 约半数推进决策被毙（d3 零推进白打局的根源；阈值对齐对 d3 无效同因）。
+        const c0 = cands[0];
+        if (c0 && c0.score > effectiveStay) {
+          const stayEval = evaluateState(this.env.data, st, side, this.env.style, this.env.cache ?? undefined);
+          const path = Date.now() > this.env.deadline ? null : findPath(st, this.env.data, u, c0.dest, false);
+          if (!path) {
+            chosen = c0.dest; // 超时/寻路兜底：退化为纯贪心
+          } else {
+            const snap = structuredClone(st) as GameState;
+            const ev = applyCommand(snap, { type: 'MOVE', unitId: u.id, path: path.path }, { data: this.env.data, rng: () => 0.5 });
+            if (ev.some((e) => e.type === 'illegal')) {
+              chosen = c0.dest; // 快照非法（不应发生）：退化为纯贪心，引擎终裁
+            } else if (
+              evaluateState(this.env.data, snap, side, this.env.style, this.env.cache ?? undefined) >=
+              stayEval - 0.5
+            ) {
+              chosen = c0.dest;
+            }
+            // 否决（推演明显变差）→ chosen 保持 null，单位原地
           }
         }
-        if (chosen && bestScore <= stayEval) chosen = null; // 原地更优则不动
-        if (!chosen && cands[0] && cands[0].score > effectiveStay) chosen = cands[0].dest;
       } else if (cands[0] && cands[0].score > effectiveStay) {
         chosen = cands[0].dest;
       }
